@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Scholarship Applications - CAIRLab | Cybersecurity and AI Research
+    </title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;700&family=Work+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS (Animate on Scroll) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #00957c;
+        --primary-dark: #007a63;
+        --secondary: #26a0a2;
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8f9fa;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --accent: #0056b3;
+      }
+
+      [data-theme="dark"] {
+        --bg-primary: #0a1929;
+        --bg-secondary: #091314;
+        --bg-tertiary: #132f4c;
+        --text-primary: #e3f2fd;
+        --text-secondary: #bbdefb;
+        --accent-color: #64ffda;
+        --header-bg: rgba(10, 25, 47, 0.95);
+        --card-bg: rgba(19, 47, 76, 0.8);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --particle-color: rgba(100, 255, 218, 0.8);
+        --radar-color: #64ffda;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Work Sans", sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Josefin Sans", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Header & Navigation */
+      header {
+        background: transparent;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px var(--shadow-color);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: background 0.5s ease, box-shadow 0.3s ease;
+      }
+
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        height: 50px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: color 0.3s ease;
+      }
+
+      .logo-img {
+        height: 60px !important;
+        width: 60px !important;
+        transition: all 0.3s ease;
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #26a0a2;
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 768px) {
+        .logo-img {
+          height: 35px;
+        }
+
+        .logo-text {
+          font-size: 1.5rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .logo-img {
+          height: 30px;
+        }
+
+        .logo-text {
+          font-size: 1.3rem;
+        }
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+        margin: 0;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 600;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .btn-involved {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .btn-involved:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 149, 124, 0.3);
+      }
+
+      /* Scholarship Hero Section */
+      .scholarship-hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 149, 124, 0.4)),
+          url("https://images.unsplash.com/photo-1740042501963-7d064df65a3f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+        padding: 8rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+        color: white;
+        background-attachment: fixed;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .scholarship-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            circle at 20% 80%,
+            rgba(0, 149, 124, 0.2) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(38, 160, 162, 0.2) 0%,
+            transparent 50%
+          );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+
+      .scholarship-hero .hero-badge {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+      }
+
+      .scholarship-hero .hero-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #ffffffff 0%, #ffffffff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .scholarship-hero .hero-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+
+      /* Update floating elements for dark background */
+      .scholarship-hero .floating-shape {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .scholarship-hero .network-grid {
+        background-image: linear-gradient(
+            90deg,
+            transparent 99%,
+            rgba(255, 255, 255, 0.05) 99%
+          ),
+          linear-gradient(0deg, transparent 99%, rgba(255, 255, 255, 0.05) 99%);
+      }
+
+      .floating-shape {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(0, 149, 124, 0.1);
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .shape-1 {
+        width: 120px;
+        height: 120px;
+        top: 10%;
+        left: 5%;
+        animation-delay: 0s;
+      }
+
+      .shape-2 {
+        width: 80px;
+        height: 80px;
+        top: 60%;
+        right: 10%;
+        animation-delay: 2s;
+      }
+
+      .shape-3 {
+        width: 150px;
+        height: 150px;
+        bottom: 20%;
+        left: 15%;
+        animation-delay: 4s;
+      }
+
+      .network-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            90deg,
+            transparent 99%,
+            rgba(0, 149, 124, 0.05) 99%
+          ),
+          linear-gradient(0deg, transparent 99%, rgba(0, 149, 124, 0.05) 99%);
+        background-size: 50px 50px;
+        animation: gridMove 20s linear infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(180deg);
+        }
+      }
+
+      @keyframes gridMove {
+        0% {
+          background-position: 0 0;
+        }
+        100% {
+          background-position: 50px 50px;
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #26a0a2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+
+      /* Scholarship Info Section */
+      .scholarship-info {
+        padding: 6rem 0;
+        background: var(--bg-secondary);
+      }
+
+      .info-card {
+        background: var(--bg-primary);
+        border-radius: 15px;
+        padding: 2.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 149, 124, 0.1);
+        height: 100%;
+        transition: all 0.3s ease;
+      }
+
+      .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 149, 124, 0.1);
+      }
+
+      .info-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(0, 149, 124, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+        font-size: 1.8rem;
+      }
+
+      /* Application Form Section */
+      .application-section {
+        padding: 6rem 0;
+        background: var(--bg-primary);
+      }
+
+      .application-form {
+        background: var(--bg-primary);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(0, 149, 124, 0.1);
+      }
+
+      .form-section {
+        margin-bottom: 3rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgba(0, 149, 124, 0.1);
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid rgba(0, 149, 124, 0.2);
+        border-radius: 10px;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+        font-family: "Work Sans", sans-serif;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(0, 149, 124, 0.1);
+      }
+
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      /* File Upload Styles */
+      .file-upload {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        width: 100%;
+      }
+
+      .file-upload-input {
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+
+      .file-upload-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        border: 2px dashed rgba(0, 149, 124, 0.3);
+        border-radius: 10px;
+        background: rgba(0, 149, 124, 0.05);
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        min-height: 100px;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .file-upload-label:hover {
+        border-color: var(--primary);
+        background: rgba(0, 149, 124, 0.1);
+      }
+
+      .file-upload-label i {
+        font-size: 2rem;
+        color: var(--primary);
+      }
+
+      .file-list {
+        margin-top: 1rem;
+      }
+
+      .file-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem;
+        background: rgba(0, 149, 124, 0.05);
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+      }
+
+      .file-name {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-primary);
+      }
+
+      .file-remove {
+        background: none;
+        border: none;
+        color: #dc3545;
+        cursor: pointer;
+        padding: 0.25rem;
+        border-radius: 4px;
+        transition: background 0.3s ease;
+      }
+
+      .file-remove:hover {
+        background: rgba(220, 53, 69, 0.1);
+      }
+
+      /* Requirements Section */
+      .requirements-section {
+        padding: 6rem 0;
+        background: var(--bg-secondary);
+      }
+
+      .requirement-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 1.5rem;
+        background: var(--bg-primary);
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 149, 124, 0.1);
+      }
+
+      .req-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(0, 149, 124, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        flex-shrink: 0;
+      }
+
+      .req-content h4 {
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+      }
+
+      .req-content p {
+        color: var(--text-secondary);
+        margin: 0;
+      }
+
+      /* Buttons */
+      .btn-submit {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 1rem 2.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .btn-submit:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 149, 124, 0.3);
+      }
+
+      .btn-submit:disabled {
+        background: var(--text-secondary);
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* Progress Bar */
+      .progress-section {
+        position: sticky;
+        top: 80px;
+        z-index: 100;
+      }
+
+      .progress-card {
+        background: var(--bg-primary);
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 149, 124, 0.1);
+        margin-bottom: 2rem;
+      }
+
+      .progress-step {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .progress-step.active {
+        background: rgba(0, 149, 124, 0.1);
+        border-left: 4px solid var(--primary);
+      }
+
+      .step-number {
+        width: 30px;
+        height: 30px;
+        background: #99880e;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .progress-step.active .step-number {
+        background: var(--primary-dark);
+      }
+
+      @keyframes footerAnimatedBg {
+        0% {
+          background-position: 0 0;
+        }
+
+        100% {
+          background-position: -1000px 0;
+        }
+      }
+
+      .footer {
+        background-image: url(https://demo.htmlcodex.com/2716/laboratory-html-website-template/img/footer.png);
+        background-position: 0px 0px;
+        background-repeat: repeat-x;
+        animation: footerAnimatedBg 50s linear infinite;
+        background-color: #0e1b20 !important;
+      }
+
+      .footer-links a:hover {
+        color: white !important;
+        transform: scale(0.95);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .application-form {
+          padding: 2rem;
+        }
+
+        .form-section {
+          margin-bottom: 2rem;
+          padding-bottom: 1.5rem;
+        }
+
+        .progress-section {
+          position: static;
+          margin-bottom: 2rem;
+        }
+      }
+
+      /* Dark theme adjustments */
+      [data-theme="dark"] .info-card,
+      [data-theme="dark"] .application-form,
+      [data-theme="dark"] .requirement-item,
+      [data-theme="dark"] .progress-card {
+        background: var(--bg-secondary);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      [data-theme="dark"] .form-control {
+        background: var(--bg-secondary);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: var(--text-primary);
+      }
+
+      .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .mobile-nav-toggle {
+        display: none;
+        flex-direction: column;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .mobile-nav-toggle span {
+        width: 25px;
+        height: 3px;
+        background: var(--text-primary);
+        margin: 3px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+      }
+
+      /* From Uiverse.io by 3HugaDa3 */
+      .cosmic-toggle {
+        width: 70px !important; /* Reduced from 140px */
+        height: 35px !important; /* Reduced from 70px */
+        transform: scale(0.7); /* Scale everything down */
+        transform-origin: center;
+      }
+
+      .toggle {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, #1a1a2e, #16213e);
+        border-radius: 35px;
+        transition: 0.5s;
+        transform-style: preserve-3d;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5),
+          inset 0 0 15px rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+      }
+
+      .cosmos {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(1px 1px at 10% 10%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 20% 20%, #fff 100%, transparent),
+          radial-gradient(2px 2px at 30% 30%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 40% 40%, #fff 100%, transparent),
+          radial-gradient(2px 2px at 50% 50%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 60% 60%, #fff 100%, transparent),
+          radial-gradient(2px 2px at 70% 70%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 80% 80%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 90% 90%, #fff 100%, transparent);
+        background-size: 200% 200%;
+        opacity: 0.1;
+        transition: 0.5s;
+      }
+
+      .toggle-orb {
+        height: 31px !important; /* Reduced from 62px */
+        width: 31px !important; /* Reduced from 62px */
+        left: 2px !important; /* Reduced from 4px */
+        bottom: 2px !important;
+        bottom: 4px;
+        background: linear-gradient(145deg, #ff6b6b, #4ecdc4);
+        border-radius: 50%;
+        transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        transform-style: preserve-3d;
+        z-index: 2;
+      }
+
+      .inner-orb {
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #fff, #e6e6e6);
+        transition: 0.5s;
+        overflow: hidden;
+      }
+
+      .inner-orb::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          rgba(0, 0, 0, 0.1) 10deg,
+          transparent 20deg
+        );
+        animation: patternRotate 10s linear infinite;
+      }
+
+      .ring {
+        position: absolute;
+        inset: -3px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transition: 0.5s;
+      }
+
+      .toggle:checked + .slider {
+        background: linear-gradient(45deg, #16213e, #1a1a2e);
+      }
+
+      .toggle:checked + .slider .toggle-orb {
+        transform: translateX(35px) rotate(360deg);
+        background: linear-gradient(145deg, #4ecdc4, #45b7af);
+      }
+
+      .toggle:checked + .slider .inner-orb {
+        background: linear-gradient(145deg, #45b7af, #3da89f);
+        transform: scale(0.9);
+      }
+
+      .toggle:checked + .slider .ring {
+        border-color: rgba(78, 205, 196, 0.3);
+        animation: ringPulse 2s infinite;
+      }
+
+      .energy-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(78, 205, 196, 0.5),
+          transparent
+        );
+        transform-origin: left;
+        opacity: 0;
+        transition: 0.5s;
+      }
+
+      .energy-line:nth-child(1) {
+        top: 20%;
+        transform: rotate(15deg);
+      }
+      .energy-line:nth-child(2) {
+        top: 50%;
+        transform: rotate(0deg);
+      }
+      .energy-line:nth-child(3) {
+        top: 80%;
+        transform: rotate(-15deg);
+      }
+
+      .toggle:checked + .slider .energy-line {
+        opacity: 1;
+        animation: energyFlow 2s linear infinite;
+      }
+
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #4ecdc4;
+        border-radius: 50%;
+        opacity: 0;
+      }
+
+      .toggle:checked + .slider .particle {
+        animation: particleBurst 1s ease-out infinite;
+      }
+
+      .particle:nth-child(1) {
+        left: 20%;
+        animation-delay: 0s;
+      }
+      .particle:nth-child(2) {
+        left: 40%;
+        animation-delay: 0.2s;
+      }
+      .particle:nth-child(3) {
+        left: 60%;
+        animation-delay: 0.4s;
+      }
+      .particle:nth-child(4) {
+        left: 80%;
+        animation-delay: 0.6s;
+      }
+      .particle:nth-child(5) {
+        left: 30%;
+        animation-delay: 0.8s;
+      }
+      .particle:nth-child(6) {
+        left: 70%;
+        animation-delay: 1s;
+      }
+
+      /* Анимации */
+      @keyframes ringPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.6;
+        }
+      }
+
+      @keyframes patternRotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes energyFlow {
+        0% {
+          transform: scaleX(0) translateX(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scaleX(1) translateX(50%);
+          opacity: 1;
+        }
+        100% {
+          transform: scaleX(0) translateX(100%);
+          opacity: 0;
+        }
+      }
+
+      @keyframes particleBurst {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(
+              calc(cos(var(--angle)) * 50px),
+              calc(sin(var(--angle)) * 50px)
+            )
+            scale(0);
+          opacity: 0;
+        }
+      }
+
+      /* Hover эффекты */
+      .slider:hover .toggle-orb {
+        filter: brightness(1.2);
+        box-shadow: 0 0 20px rgba(78, 205, 196, 0.5),
+          0 0 40px rgba(78, 205, 196, 0.3);
+      }
+
+      .slider:hover .cosmos {
+        opacity: 0.2;
+        animation: cosmosPan 20s linear infinite;
+      }
+
+      @keyframes cosmosPan {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 200% 200%;
+        }
+      }
+
+      /* Активное состояние */
+      .toggle:active + .slider .toggle-orb {
+        transform: scale(0.95);
+      }
+
+      /* 3D эффект при наведении */
+      .cosmic-toggle:hover .slider {
+        transform: rotateX(10deg) rotateY(10deg);
+      }
+
+      .cosmic-toggle:hover .toggle-orb {
+        transform: translateZ(10px);
+      }
+
+      /* Тень */
+      .toggle:checked + .slider::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at var(--x) var(--y),
+          rgba(78, 205, 196, 0.2),
+          transparent 50%
+        );
+        opacity: 0;
+        animation: glowFollow 2s linear infinite;
+      }
+
+      @keyframes glowFollow {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+      /* Mobile Responsive Styles */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: var(--bg-primary);
+          flex-direction: column;
+          padding: 1rem 0;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links.active {
+          display: flex;
+          color: var(--text-primary);
+        }
+
+        .mobile-nav-toggle {
+          display: flex;
+        }
+
+        .mobile-nav-toggle.active span:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-nav-toggle.active span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .mobile-nav-toggle.active span:nth-child(3) {
+          transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .hero-title {
+          font-size: 2.5rem;
+        }
+      }
+
+      /* Dark theme adjustments */
+      [data-theme="dark"] .lab-card,
+      [data-theme="dark"] .lab-mini-card {
+        background: var(--bg-secondary);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      [data-theme="dark"] .floating-shape {
+        background: rgba(0, 149, 124, 0.05);
+      }
+
+      [data-theme="dark"] .network-grid {
+        background-image: linear-gradient(
+            90deg,
+            transparent 99%,
+            rgba(0, 149, 124, 0.03) 99%
+          ),
+          linear-gradient(0deg, transparent 99%, rgba(0, 149, 124, 0.03) 99%);
+      }
+
+      section {
+        overflow: hidden;
+      }
+
+      .nav-links a.active {
+        color: #74075a !important;
+        font-weight: 700;
+        background-color: transparent;
+        padding: 5px;
+        border-radius: 5px;
+        border-bottom: 3px solid #199c95;
+        font-size: 1.3rem;
+      }
+
+      /* Advanced Back to Top Button with Progress */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: #e41779;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 15px rgba(0, 149, 124, 0.3);
+        transition: all 0.3s ease;
+        opacity: 0;
+        visibility: hidden;
+        z-index: 999;
+        transform: translateY(20px);
+        overflow: hidden;
+      }
+
+      .back-to-top .progress-circle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .back-to-top .progress-circle-background {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.2);
+        stroke-width: 2;
+      }
+
+      .back-to-top .progress-circle-fill {
+        fill: none;
+        stroke: red;
+        stroke-width: 6;
+        stroke-dasharray: 138.16; /* 2 * π * 22 */
+        stroke-dashoffset: 138.16;
+        transition: stroke-dashoffset 0.3s ease;
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .back-to-top:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 149, 124, 0.4);
+      }
+
+      .back-to-top:hover .progress-circle-fill {
+        stroke: rgba(255, 255, 255, 0.8);
+      }
+
+      /* Responsive design for advanced version */
+      @media (max-width: 768px) {
+        .back-to-top {
+          bottom: 20px;
+          right: 20px;
+          width: 45px;
+          height: 45px;
+          font-size: 1.1rem;
+        }
+
+        .back-to-top .progress-circle {
+          width: 45px;
+          height: 45px;
+        }
+        .back-to-top .progress-circle-fill {
+          fill: none;
+          stroke: white;
+          stroke-width: 4;
+          stroke-dasharray: 138.16; /* 2 * π * 22 */
+          stroke-dashoffset: 138.16;
+          transition: stroke-dashoffset 0.3s ease;
+        }
+      }
+    </style>
+  </head>
+
+  <body data-theme="light">
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <img
+              src="https://www.brianknows.org/brian_logo.png"
+              alt="CAIRLab Logo"
+              class="logo-img"
+            />
+            <span class="logo-text">CAIRLab</span>
+          </div>
+
+          <ul class="nav-links ms-auto" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Themes.html">Themes</a></li>
+            <li><a href="Projects.html">Projects</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="Scholarships.html">Apply For Scholarship</a></li>
+            <li>
+              <button
+                class="btn-involved"
+                onclick="window.location.href='Contact.html'"
+              >
+                Get Involved
+              </button>
+            </li>
+          </ul>
+          <div class="nav-controls">
+            <button
+              class="mobile-nav-toggle"
+              id="mobileNavToggle"
+              aria-label="Toggle Navigation"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <label class="cosmic-toggle">
+              <input class="toggle" type="checkbox" />
+              <div class="slider">
+                <div class="cosmos"></div>
+                <div class="energy-line"></div>
+                <div class="energy-line"></div>
+                <div class="energy-line"></div>
+                <div class="toggle-orb">
+                  <div class="inner-orb"></div>
+                  <div class="ring"></div>
+                </div>
+                <div class="particles">
+                  <div style="--angle: 30deg" class="particle"></div>
+                  <div style="--angle: 60deg" class="particle"></div>
+                  <div style="--angle: 90deg" class="particle"></div>
+                  <div style="--angle: 120deg" class="particle"></div>
+                  <div style="--angle: 150deg" class="particle"></div>
+                  <div style="--angle: 180deg" class="particle"></div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Scholarship Hero Section -->
+    <section class="scholarship-hero">
+      <div class="hero-bg-elements">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="network-grid"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge" data-aos="fade-up" data-aos-delay="100">
+            SCHOLARSHIP APPLICATIONS
+          </div>
+          <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+            PhD & MPhil Scholarships in Cybersecurity / Computer Science
+          </h1>
+          <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
+            Join CAIRLab's cutting-edge research in AI and Cybersecurity.
+            Fully-funded scholarships available for outstanding candidates.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scholarship Info Section -->
+    <section class="scholarship-info">
+      <div class="container">
+        <div class="row g-4">
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="info-card">
+              <div class="info-icon">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <h3>PhD Programs</h3>
+              <p>
+                4-year fully-funded doctoral programs in Cybersecurity and AI
+                Research with stipend and research funding.
+              </p>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="info-card">
+              <div class="info-icon">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <h3>MPhil Programs</h3>
+              <p>
+                2-year research masters programs with opportunities to
+                transition to PhD studies.
+              </p>
+            </div>
+          </div>
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="info-card">
+              <div class="info-icon">
+                <i class="fas fa-hand-holding-usd"></i>
+              </div>
+              <h3>Full Funding</h3>
+              <p>
+                Comprehensive funding package including tuition, stipend,
+                research expenses, and conference travel.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Application Section -->
+    <section class="application-section">
+      <div class="container">
+        <div class="row">
+          <!-- Progress Section -->
+          <div class="col-lg-4" data-aos="fade-right">
+            <div class="progress-section">
+              <div class="progress-card">
+                <h4 class="mb-3">Application Progress</h4>
+                <div class="progress-step active" data-step="1">
+                  <div class="step-number">1</div>
+                  <div>
+                    <h6 class="mb-0">Personal Information</h6>
+                    <small>Basic details & contact</small>
+                  </div>
+                </div>
+                <div class="progress-step" data-step="2">
+                  <div class="step-number">2</div>
+                  <div>
+                    <h6 class="mb-0">Academic Background</h6>
+                    <small>Education & qualifications</small>
+                  </div>
+                </div>
+                <div class="progress-step" data-step="3">
+                  <div class="step-number">3</div>
+                  <div>
+                    <h6 class="mb-0">Research Interests</h6>
+                    <small>Proposal & objectives</small>
+                  </div>
+                </div>
+                <div class="progress-step" data-step="4">
+                  <div class="step-number">4</div>
+                  <div>
+                    <h6 class="mb-0">Documents Upload</h6>
+                    <small>Required files</small>
+                  </div>
+                </div>
+                <div class="progress-step" data-step="5">
+                  <div class="step-number">5</div>
+                  <div>
+                    <h6 class="mb-0">Review & Submit</h6>
+                    <small>Final confirmation</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="progress-card">
+                <h5 class="mb-3">Application Deadline</h5>
+                <div class="text-center">
+                  <div class="display-6 text-primary mb-2">--Not Set</div>
+                  <p class="text-muted">Applications close at --</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Application Form -->
+          <div class="col-lg-8" data-aos="fade-left">
+            <div class="application-form">
+              <form
+                id="scholarshipForm"
+                action="submit_application.php"
+                method="POST"
+                enctype="multipart/form-data"
+              >
+                <!-- Personal Information -->
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="fas fa-user"></i> Personal Information
+                  </h3>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="firstName" class="form-label"
+                          >First Name *</label
+                        >
+                        <input
+                          type="text"
+                          id="firstName"
+                          name="firstName"
+                          class="form-control"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="lastName" class="form-label"
+                          >Last Name *</label
+                        >
+                        <input
+                          type="text"
+                          id="lastName"
+                          name="lastName"
+                          class="form-control"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="email" class="form-label"
+                          >Email Address *</label
+                        >
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          class="form-control"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="phone" class="form-label"
+                          >Phone Number *</label
+                        >
+                        <input
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          class="form-control"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="nationality" class="form-label"
+                      >Nationality *</label
+                    >
+                    <input
+                      type="text"
+                      id="nationality"
+                      name="nationality"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- Academic Background -->
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Academic Background
+                  </h3>
+
+                  <div class="form-group">
+                    <label for="program" class="form-label"
+                      >Program Applying For *</label
+                    >
+                    <select
+                      id="program"
+                      name="program"
+                      class="form-control"
+                      required
+                    >
+                      <option value="">Select Program</option>
+                      <option value="phd">PhD in Cybersecurity</option>
+                      <option value="mphil">MPhil in Cybersecurity</option>
+                      <option value="phd-cs">PhD in Computer Science</option>
+                      <option value="mphil-cs">
+                        MPhil in Computer Science
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="undergrad" class="form-label"
+                      >Undergraduate Degree *</label
+                    >
+                    <input
+                      type="text"
+                      id="undergrad"
+                      name="undergrad"
+                      class="form-control"
+                      placeholder="Degree, Institution, Year"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="postgrad" class="form-label"
+                      >Postgraduate Degree (if any)</label
+                    >
+                    <input
+                      type="text"
+                      id="postgrad"
+                      name="postgrad"
+                      class="form-control"
+                      placeholder="Degree, Institution, Year"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="gpa" class="form-label"
+                      >Undergraduate GPA/CGPA *</label
+                    >
+                    <input
+                      type="number"
+                      id="gpa"
+                      name="gpa"
+                      class="form-control"
+                      step="0.01"
+                      min="0"
+                      max="4.0"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <!-- Research Interests -->
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="fas fa-search"></i> Research Interests
+                  </h3>
+
+                  <div class="form-group">
+                    <label for="researchArea" class="form-label"
+                      >Preferred Research Area *</label
+                    >
+                    <select
+                      id="researchArea"
+                      name="researchArea"
+                      class="form-control"
+                      required
+                    >
+                      <option value="">Select Research Area</option>
+                      <option value="ai-security">
+                        AI Security & Adversarial ML
+                      </option>
+                      <option value="network-security">
+                        Network & System Security
+                      </option>
+                      <option value="privacy">
+                        Privacy-Preserving Technologies
+                      </option>
+                      <option value="threat-intel">
+                        Threat Intelligence & Analysis
+                      </option>
+                      <option value="crypto">
+                        Cryptography & Secure Protocols
+                      </option>
+                      <option value="other">
+                        Other (specify in statement)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="researchStatement" class="form-label"
+                      >Research Statement *</label
+                    >
+                    <textarea
+                      id="researchStatement"
+                      name="researchStatement"
+                      class="form-control"
+                      placeholder="Describe your research interests, proposed research direction, and how it aligns with CAIRLab's focus areas..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="publications" class="form-label"
+                      >List of Publications (if any)</label
+                    >
+                    <textarea
+                      id="publications"
+                      name="publications"
+                      class="form-control"
+                      placeholder="List any publications, pre-prints, or research projects..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <!-- Documents Upload -->
+                <div class="form-section">
+                  <h3 class="section-title">
+                    <i class="fas fa-file-upload"></i> Required Documents
+                  </h3>
+
+                  <!-- Personal Statement -->
+                  <div class="form-group">
+                    <label class="form-label">Personal Statement *</label>
+                    <div class="file-upload">
+                      <input
+                        type="file"
+                        id="personalStatement"
+                        name="personalStatement"
+                        class="file-upload-input"
+                        accept=".pdf,.doc,.docx"
+                        required
+                      />
+                      <label for="personalStatement" class="file-upload-label">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Upload Personal Statement (PDF/DOC)</span>
+                        <small>Max 2MB</small>
+                      </label>
+                    </div>
+                    <div class="file-list" id="personalStatementList"></div>
+                  </div>
+
+                  <!-- Transcripts -->
+                  <div class="form-group">
+                    <label class="form-label">Academic Transcripts *</label>
+                    <div class="file-upload">
+                      <input
+                        type="file"
+                        id="transcripts"
+                        name="transcripts[]"
+                        class="file-upload-input"
+                        accept=".pdf"
+                        multiple
+                        required
+                      />
+                      <label for="transcripts" class="file-upload-label">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Upload Transcripts (PDF)</span>
+                        <small>All degrees, Max 5MB total</small>
+                      </label>
+                    </div>
+                    <div class="file-list" id="transcriptsList"></div>
+                  </div>
+
+                  <!-- Certificates -->
+                  <div class="form-group">
+                    <label class="form-label">Certificates & Diplomas *</label>
+                    <div class="file-upload">
+                      <input
+                        type="file"
+                        id="certificates"
+                        name="certificates[]"
+                        class="file-upload-input"
+                        accept=".pdf"
+                        multiple
+                        required
+                      />
+                      <label for="certificates" class="file-upload-label">
+                        <i class="fas fa-award"></i>
+                        <span>Upload Certificates (PDF)</span>
+                        <small>Degree certificates, Max 5MB total</small>
+                      </label>
+                    </div>
+                    <div class="file-list" id="certificatesList"></div>
+                  </div>
+
+                  <!-- Recommendation Letters -->
+                  <div class="form-group">
+                    <label class="form-label">Recommendation Letters *</label>
+                    <div class="file-upload">
+                      <input
+                        type="file"
+                        id="recommendations"
+                        name="recommendations[]"
+                        class="file-upload-input"
+                        accept=".pdf,.doc,.docx"
+                        multiple
+                        required
+                      />
+                      <label for="recommendations" class="file-upload-label">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <span>Upload Recommendation Letters (PDF/DOC)</span>
+                        <small>At least 2 letters, Max 3MB each</small>
+                      </label>
+                    </div>
+                    <div class="file-list" id="recommendationsList"></div>
+                  </div>
+
+                  <!-- Publications -->
+                  <div class="form-group">
+                    <label class="form-label">Publications (Optional)</label>
+                    <div class="file-upload">
+                      <input
+                        type="file"
+                        id="publicationsFiles"
+                        name="publicationsFiles[]"
+                        class="file-upload-input"
+                        accept=".pdf"
+                        multiple
+                      />
+                      <label for="publicationsFiles" class="file-upload-label">
+                        <i class="fas fa-book"></i>
+                        <span>Upload Publications (PDF)</span>
+                        <small>Max 10MB total</small>
+                      </label>
+                    </div>
+                    <div class="file-list" id="publicationsFilesList"></div>
+                  </div>
+
+                  <!-- CV/Resume -->
+                  <div class="form-group">
+                    <label class="form-label">CV/Resume *</label>
+                    <div class="file-upload">
+                      <input
+                        type="file"
+                        id="cv"
+                        name="cv"
+                        class="file-upload-input"
+                        accept=".pdf,.doc,.docx"
+                        required
+                      />
+                      <label for="cv" class="file-upload-label">
+                        <i class="fas fa-file-contract"></i>
+                        <span>Upload CV/Resume (PDF/DOC)</span>
+                        <small>Max 2MB</small>
+                      </label>
+                    </div>
+                    <div class="file-list" id="cvList"></div>
+                  </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="form-section">
+                  <div class="form-group">
+                    <div class="form-check">
+                      <input
+                        type="checkbox"
+                        id="agreeTerms"
+                        name="agreeTerms"
+                        class="form-check-input"
+                        required
+                      />
+                      <label for="agreeTerms" class="form-check-label">
+                        I certify that all information provided is accurate and
+                        complete *
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="form-check">
+                      <input
+                        type="checkbox"
+                        id="agreePrivacy"
+                        name="agreePrivacy"
+                        class="form-check-input"
+                        required
+                      />
+                      <label for="agreePrivacy" class="form-check-label">
+                        I agree to the processing of my personal data for
+                        application purposes *
+                      </label>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-submit" id="submitButton">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section class="requirements-section">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h5 class="text-primary mb-2">Eligibility & Requirements</h5>
+          <h2 class="display-5 mb-4">Application Requirements</h2>
+          <p class="lead">
+            Ensure you meet all requirements before submitting your application
+          </p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="requirement-item">
+              <div class="req-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="req-content">
+                <h4>Academic Qualifications</h4>
+                <p>
+                  First Class or Upper Second Class honors in Computer Science,
+                  Cybersecurity, or related field. Minimum GPA of 3.5/4.0 or
+                  equivalent.
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="req-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="req-content">
+                <h4>Research Experience</h4>
+                <p>
+                  Demonstrable research experience through projects,
+                  publications, or relevant work experience in cybersecurity/AI.
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="req-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="req-content">
+                <h4>Technical Skills</h4>
+                <p>
+                  Proficiency in programming (Python, C++, Java), machine
+                  learning frameworks, and cybersecurity tools.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="requirement-item">
+              <div class="req-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="req-content">
+                <h4>English Proficiency</h4>
+                <p>
+                  For non-native speakers: IELTS 7.0, TOEFL 100, or equivalent
+                  English language proficiency test scores.
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="req-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="req-content">
+                <h4>Research Proposal</h4>
+                <p>
+                  Well-articulated research statement aligning with CAIRLab's
+                  research focus areas.
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="req-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="req-content">
+                <h4>Recommendation Letters</h4>
+                <p>
+                  At least two academic recommendation letters from professors
+                  familiar with your research capabilities.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+      <div class="container py-5">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-about">
+              <div class="d-flex align-items-center mb-3">
+                <img
+                  src="https://www.brianknows.org/brian_logo.png"
+                  alt="CAIRLab Logo"
+                  class="logo-img me-2"
+                />
+                <h4 class="text-white m-0">CAIRLab</h4>
+              </div>
+              <p class="mb-4">
+                Advancing AI for Cybersecurity Innovation through cutting-edge
+                research and development.
+              </p>
+              <div class="d-flex pt-2">
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-twitter"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-links">
+              <h4 class="text-white mb-4">Quick Links</h4>
+              <div class="d-flex flex-column">
+                <a href="index.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Home</a
+                >
+                <a href="About.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>About</a
+                >
+                <a href="Themes.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Themes</a
+                >
+                <a href="Project.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Projects</a
+                >
+                <a href="Contact.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Contact</a
+                >
+                <a href="Scholarships.html" class="text-white-50"
+                  ><i class="fa fa-angle-right me-2"></i>Apply For
+                  Scholarship</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-newsletter">
+              <h4 class="text-white mb-4">Newsletter</h4>
+              <p class="text-white-50 mb-4">
+                Subscribe to our newsletter for the latest research updates and
+                news.
+              </p>
+              <div class="position-relative">
+                <input
+                  type="text"
+                  class="form-control border-0 w-100 py-3 ps-4 pe-5"
+                  placeholder="Your email"
+                />
+                <button
+                  type="button"
+                  class="btn btn-primary py-2 px-3 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Sign Up
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="copyright">
+          <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="mb-0">
+                &copy; <span id="currentYear"></span> CAIRLab. All Rights
+                Reserved.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 1000,
+        once: false,
+        mirror: false,
+      });
+
+      // Set current year in footer
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+      // File Upload Handling
+      function initFileUploads() {
+        const fileInputs = {
+          personalStatement: "personalStatementList",
+          transcripts: "transcriptsList",
+          certificates: "certificatesList",
+          recommendations: "recommendationsList",
+          publicationsFiles: "publicationsFilesList",
+          cv: "cvList",
+        };
+
+        Object.keys(fileInputs).forEach((inputId) => {
+          const input = document.getElementById(inputId);
+          const list = document.getElementById(fileInputs[inputId]);
+
+          input.addEventListener("change", function (e) {
+            list.innerHTML = "";
+            const files = Array.from(e.target.files);
+
+            files.forEach((file, index) => {
+              const fileItem = document.createElement("div");
+              fileItem.className = "file-item";
+              fileItem.innerHTML = `
+                <div class="file-name">
+                  <i class="fas fa-file"></i>
+                  <span>${file.name}</span>
+                </div>
+                <button type="button" class="file-remove" data-file-index="${index}">
+                  <i class="fas fa-times"></i>
+                </button>
+              `;
+              list.appendChild(fileItem);
+            });
+
+            // Add remove functionality
+            list.querySelectorAll(".file-remove").forEach((button) => {
+              button.addEventListener("click", function () {
+                const fileIndex = parseInt(
+                  this.getAttribute("data-file-index")
+                );
+                const dt = new DataTransfer();
+                const files = Array.from(input.files);
+
+                files.splice(fileIndex, 1);
+                files.forEach((file) => dt.items.add(file));
+                input.files = dt.files;
+
+                // Trigger change event to update list
+                const event = new Event("change");
+                input.dispatchEvent(event);
+              });
+            });
+          });
+        });
+      }
+
+      // Enhanced Form Validation and Submission
+      function initForm() {
+        const form = document.getElementById("scholarshipForm");
+        const submitButton = document.getElementById("submitButton");
+        const progressSteps = document.querySelectorAll(".progress-step");
+
+        // Update progress steps based on scroll
+        function updateProgress() {
+          const sections = document.querySelectorAll(".form-section");
+          const scrollPosition = window.scrollY + 100;
+
+          sections.forEach((section, index) => {
+            const sectionTop = section.offsetTop;
+            if (scrollPosition >= sectionTop) {
+              progressSteps.forEach((step) => step.classList.remove("active"));
+              progressSteps[index].classList.add("active");
+            }
+          });
+        }
+
+        // Enhanced file validation
+        function validateFiles() {
+          const fileInputs = [
+            { id: "personalStatement", maxSize: 2, required: true },
+            { id: "transcripts", maxSize: 5, required: true },
+            { id: "certificates", maxSize: 5, required: true },
+            { id: "recommendations", maxSize: 3, required: true, minFiles: 2 },
+            { id: "publicationsFiles", maxSize: 10, required: false },
+            { id: "cv", maxSize: 2, required: true },
+          ];
+
+          let isValid = true;
+          let errors = [];
+
+          fileInputs.forEach((input) => {
+            const fileInput = document.getElementById(input.id);
+            const files = fileInput.files;
+
+            if (input.required && files.length === 0) {
+              isValid = false;
+              errors.push(`${getFieldName(input.id)} is required`);
+              highlightFileInput(fileInput, false);
+            } else if (files.length > 0) {
+              // Check individual file sizes
+              for (let file of files) {
+                if (file.size > input.maxSize * 1024 * 1024) {
+                  isValid = false;
+                  errors.push(`${file.name} exceeds ${input.maxSize}MB limit`);
+                  highlightFileInput(fileInput, false);
+                }
+              }
+
+              // Check minimum files for recommendations
+              if (input.minFiles && files.length < input.minFiles) {
+                isValid = false;
+                errors.push(
+                  `At least ${input.minFiles} ${getFieldName(
+                    input.id
+                  )} are required`
+                );
+                highlightFileInput(fileInput, false);
+              }
+            }
+
+            // Reset styling if valid
+            if (isValid && files.length > 0) {
+              highlightFileInput(fileInput, true);
+            }
+          });
+
+          return { isValid, errors };
+        }
+
+        function getFieldName(id) {
+          const names = {
+            personalStatement: "Personal Statement",
+            transcripts: "Academic Transcripts",
+            certificates: "Certificates & Diplomas",
+            recommendations: "Recommendation Letters",
+            publicationsFiles: "Publications",
+            cv: "CV/Resume",
+          };
+          return names[id] || id;
+        }
+
+        function highlightFileInput(input, isValid) {
+          const label = input
+            .closest(".file-upload")
+            .querySelector(".file-upload-label");
+          if (isValid) {
+            label.style.borderColor = "#00957c";
+            label.style.background = "rgba(0, 149, 124, 0.05)";
+          } else {
+            label.style.borderColor = "#dc3545";
+            label.style.background = "rgba(220, 53, 69, 0.05)";
+          }
+        }
+
+        // Real-time file preview and validation
+        function initFileUploads() {
+          const fileInputs = {
+            personalStatement: "personalStatementList",
+            transcripts: "transcriptsList",
+            certificates: "certificatesList",
+            recommendations: "recommendationsList",
+            publicationsFiles: "publicationsFilesList",
+            cv: "cvList",
+          };
+
+          Object.keys(fileInputs).forEach((inputId) => {
+            const input = document.getElementById(inputId);
+            const list = document.getElementById(fileInputs[inputId]);
+
+            input.addEventListener("change", function (e) {
+              list.innerHTML = "";
+              const files = Array.from(e.target.files);
+
+              files.forEach((file, index) => {
+                const fileItem = document.createElement("div");
+                fileItem.className = "file-item";
+
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                const isValidSize =
+                  file.size <= getMaxSize(inputId) * 1024 * 1024;
+
+                fileItem.innerHTML = `
+                              <div class="file-name">
+                                  <i class="fas fa-file ${
+                                    isValidSize ? "text-success" : "text-danger"
+                                  }"></i>
+                                  <span>${file.name}</span>
+                                  <small class="text-muted">(${fileSize} MB)</small>
+                                  ${
+                                    !isValidSize
+                                      ? '<span class="badge bg-danger ms-2">Too large</span>'
+                                      : ""
+                                  }
+                              </div>
+                              <button type="button" class="file-remove" data-file-index="${index}">
+                                  <i class="fas fa-times"></i>
+                              </button>
+                          `;
+                list.appendChild(fileItem);
+              });
+
+              // Add remove functionality
+              list.querySelectorAll(".file-remove").forEach((button) => {
+                button.addEventListener("click", function () {
+                  const fileIndex = parseInt(
+                    this.getAttribute("data-file-index")
+                  );
+                  const dt = new DataTransfer();
+                  const files = Array.from(input.files);
+
+                  files.splice(fileIndex, 1);
+                  files.forEach((file) => dt.items.add(file));
+                  input.files = dt.files;
+
+                  // Trigger change event to update list
+                  const event = new Event("change");
+                  input.dispatchEvent(event);
+                });
+              });
+
+              // Validate files after change
+              validateFiles();
+            });
+          });
+        }
+
+        function getMaxSize(inputId) {
+          const sizes = {
+            personalStatement: 2,
+            transcripts: 5,
+            certificates: 5,
+            recommendations: 3,
+            publicationsFiles: 10,
+            cv: 2,
+          };
+          return sizes[inputId] || 5;
+        }
+
+        // Form submission
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          // Validate required checkboxes
+          const agreeTerms = document.getElementById("agreeTerms");
+          const agreePrivacy = document.getElementById("agreePrivacy");
+
+          if (!agreeTerms.checked || !agreePrivacy.checked) {
+            showNotification(
+              "Please agree to the terms and privacy policy.",
+              "error"
+            );
+            agreeTerms.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+
+          // Validate files
+          const fileValidation = validateFiles();
+          if (!fileValidation.isValid) {
+            showNotification(
+              "Please fix the file upload errors before submitting.",
+              "error"
+            );
+            document
+              .querySelector(".form-section:nth-child(4)")
+              .scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+
+          // Show loading state with cool animation
+          submitButton.disabled = true;
+          submitButton.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Processing Application...';
+          submitButton.style.background =
+            "linear-gradient(135deg, #00957c, #26a0a2)";
+
+          try {
+            // Create FormData object
+            const formData = new FormData(form);
+
+            // Add submission timestamp
+            formData.append("submission_time", new Date().toISOString());
+
+            // Submit form via AJAX
+            const response = await fetch("submit_application.php", {
+              method: "POST",
+              body: formData,
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              // Show awesome success message
+              showNotification("🎉 " + result.message, "success");
+
+              // Add success animation to button
+              submitButton.innerHTML =
+                '<i class="fas fa-check"></i> Application Submitted Successfully!';
+              submitButton.style.background = "#28a745";
+              submitButton.style.transform = "scale(1.02)";
+
+              // Add confetti effect (simple CSS version)
+              createConfetti();
+
+              // Reset form after delay
+              setTimeout(() => {
+                form.reset();
+                document
+                  .querySelectorAll(".file-list")
+                  .forEach((list) => (list.innerHTML = ""));
+                submitButton.innerHTML =
+                  '<i class="fas fa-paper-plane"></i> Submit Application';
+                submitButton.style.background = "";
+                submitButton.style.transform = "";
+                submitButton.disabled = false;
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }, 4000);
+            } else {
+              // Show detailed error message
+              let errorMessage =
+                result.message || "Error submitting application";
+              if (result.errors && result.errors.length > 0) {
+                errorMessage +=
+                  "<br><small>" + result.errors.join(", ") + "</small>";
+              }
+              showNotification(errorMessage, "error");
+
+              // Scroll to first error
+              setTimeout(() => {
+                const firstErrorField = document.querySelector(
+                  "input:invalid, select:invalid, textarea:invalid"
+                );
+                if (firstErrorField) {
+                  firstErrorField.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center",
+                  });
+                }
+              }, 500);
+            }
+          } catch (error) {
+            console.error("Submission error:", error);
+            showNotification(
+              "❌ Network error. Please check your connection and try again.",
+              "error"
+            );
+          } finally {
+            // Only reset button if not successful
+            if (
+              !form.querySelector(
+                '.btn-submit[style*="background: rgb(40, 167, 69)"]'
+              )
+            ) {
+              setTimeout(() => {
+                submitButton.disabled = false;
+                submitButton.innerHTML =
+                  '<i class="fas fa-paper-plane"></i> Submit Application';
+                submitButton.style.background = "";
+              }, 3000);
+            }
+          }
+        });
+
+        // Enhanced notification function
+        function showNotification(message, type) {
+          // Remove existing notifications
+          const existingNotification =
+            document.querySelector(".form-notification");
+          if (existingNotification) {
+            existingNotification.remove();
+          }
+
+          // Create notification element
+          const notification = document.createElement("div");
+          notification.className = `form-notification alert alert-${
+            type === "success" ? "success" : "danger"
+          } alert-dismissible fade show`;
+          notification.style.cssText = `
+                  position: fixed;
+                  top: 120px;
+                  right: 20px;
+                  z-index: 9999;
+                  min-width: 350px;
+                  max-width: 500px;
+                  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                  border: none;
+                  border-radius: 15px;
+                  font-family: 'Work Sans', sans-serif;
+                  backdrop-filter: blur(10px);
+                  border-left: 5px solid ${
+                    type === "success" ? "#28a745" : "#dc3545"
+                  };
+                  animation: slideInRight 0.5s ease-out;
+              `;
+
+          const icon =
+            type === "success" ? "fa-check-circle" : "fa-exclamation-triangle";
+          const title = type === "success" ? "Success!" : "Error!";
+
+          notification.innerHTML = `
+                  <div class="d-flex align-items-start">
+                      <i class="fas ${icon} me-3 fs-4 ${
+            type === "success" ? "text-success" : "text-danger"
+          }"></i>
+                      <div class="flex-grow-1">
+                          <h6 class="alert-heading mb-2">${title}</h6>
+                          <div class="mb-0">${message}</div>
+                      </div>
+                      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+              `;
+
+          document.body.appendChild(notification);
+
+          // Auto remove after time
+          const removeTime = type === "success" ? 8000 : 10000;
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.style.animation = "slideOutRight 0.5s ease-in";
+              setTimeout(() => {
+                if (notification.parentNode) {
+                  notification.remove();
+                }
+              }, 500);
+            }
+          }, removeTime);
+        }
+
+        // Simple confetti effect
+        function createConfetti() {
+          const confettiContainer = document.createElement("div");
+          confettiContainer.style.cssText = `
+                  position: fixed;
+                  top: 0;
+                  left: 0;
+                  width: 100%;
+                  height: 100%;
+                  pointer-events: none;
+                  z-index: 9998;
+              `;
+
+          document.body.appendChild(confettiContainer);
+
+          // Create confetti pieces
+          for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement("div");
+            confetti.style.cssText = `
+                      position: absolute;
+                      width: 10px;
+                      height: 10px;
+                      background: ${getRandomColor()};
+                      top: -20px;
+                      left: ${Math.random() * 100}%;
+                      border-radius: 2px;
+                      animation: confettiFall ${
+                        Math.random() * 3 + 2
+                      }s linear forwards;
+                  `;
+
+            confettiContainer.appendChild(confetti);
+          }
+
+          // Remove confetti after animation
+          setTimeout(() => {
+            confettiContainer.remove();
+          }, 3000);
+        }
+
+        function getRandomColor() {
+          const colors = [
+            "#00957c",
+            "#26a0a2",
+            "#e41779",
+            "#ff6b6b",
+            "#4ecdc4",
+            "#45b7af",
+          ];
+          return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Add CSS animations
+        const style = document.createElement("style");
+        style.textContent = `
+              @keyframes slideInRight {
+                  from {
+                      transform: translateX(100%);
+                      opacity: 0;
+                  }
+                  to {
+                      transform: translateX(0);
+                      opacity: 1;
+                  }
+              }
+              
+              @keyframes slideOutRight {
+                  from {
+                      transform: translateX(0);
+                      opacity: 1;
+                  }
+                  to {
+                      transform: translateX(100%);
+                      opacity: 0;
+                  }
+              }
+              
+              @keyframes confettiFall {
+                  to {
+                      transform: translateY(100vh) rotate(360deg);
+                      opacity: 0;
+                  }
+              }
+              
+              .file-item {
+                  transition: all 0.3s ease;
+              }
+              
+              .file-item:hover {
+                  transform: translateX(5px);
+                  background: rgba(0, 149, 124, 0.1);
+              }
+              
+              .btn-submit {
+                  transition: all 0.3s ease !important;
+              }
+          `;
+        document.head.appendChild(style);
+
+        // Real-time file validation
+        document.querySelectorAll(".file-upload-input").forEach((input) => {
+          input.addEventListener("change", function () {
+            highlightFileInput(this, true);
+            validateFiles();
+          });
+        });
+
+        // Add scroll event for progress tracking
+        window.addEventListener("scroll", updateProgress);
+        updateProgress(); // Initial call
+
+        // Initialize file uploads
+        initFileUploads();
+
+        // Add form field validation styling
+        document
+          .querySelectorAll("input, select, textarea")
+          .forEach((field) => {
+            field.addEventListener("blur", function () {
+              if (this.hasAttribute("required") && !this.value) {
+                this.style.borderColor = "#dc3545";
+                this.style.boxShadow = "0 0 0 3px rgba(220, 53, 69, 0.1)";
+              } else {
+                this.style.borderColor = "";
+                this.style.boxShadow = "";
+              }
+            });
+
+            field.addEventListener("input", function () {
+              if (this.value) {
+                this.style.borderColor = "#00957c";
+                this.style.boxShadow = "0 0 0 3px rgba(0, 149, 124, 0.1)";
+              }
+            });
+          });
+      }
+
+      // Initialize when DOM is loaded
+      document.addEventListener("DOMContentLoaded", function () {
+        initForm();
+      });
+
+      // Back to Top Button
+      function initBackToTop() {
+        const backToTopButton = document.getElementById("backToTop");
+
+        function toggleBackToTop() {
+          if (window.pageYOffset > 300) {
+            backToTopButton.classList.add("visible");
+          } else {
+            backToTopButton.classList.remove("visible");
+          }
+        }
+
+        function scrollToTop() {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        }
+
+        window.addEventListener("scroll", toggleBackToTop);
+        backToTopButton.addEventListener("click", scrollToTop);
+        toggleBackToTop();
+      }
+
+      // Initialize everything when DOM is loaded
+      document.addEventListener("DOMContentLoaded", function () {
+        initFileUploads();
+        initForm();
+        initBackToTop();
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 1000,
+        once: false,
+        mirror: false,
+      });
+
+      // Mobile navigation toggle
+      const mobileNavToggle = document.getElementById("mobileNavToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileNavToggle.addEventListener("click", () => {
+        mobileNavToggle.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      const navItems = document.querySelectorAll(".nav-links a");
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          mobileNavToggle.classList.remove("active");
+          navLinks.classList.remove("active");
+        });
+      });
+
+      // Theme toggle functionality
+      const themeToggle = document.querySelector(".cosmic-toggle .toggle");
+      const body = document.body;
+
+      // Check for saved theme preference or default to light
+      const currentTheme = localStorage.getItem("theme") || "light";
+      body.setAttribute("data-theme", currentTheme);
+
+      // Set initial checkbox state
+      if (currentTheme === "dark") {
+        themeToggle.checked = true;
+      }
+
+      themeToggle.addEventListener("change", () => {
+        const newTheme = themeToggle.checked ? "dark" : "light";
+        body.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+      });
+
+      // Set current year in footer
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+      // Close mobile menu on window resize (if resized to larger screen)
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 768) {
+          mobileNavToggle.classList.remove("active");
+          navLinks.classList.remove("active");
+          body.classList.remove("menu-open");
+        }
+      });
+
+      // Handle escape key to close menu
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && navLinks.classList.contains("active")) {
+          mobileNavToggle.classList.remove("active");
+          navLinks.classList.remove("active");
+          body.classList.remove("menu-open");
+        }
+      });
+    </script>
+
+    <script>
+      // Set active navigation link based on current page
+      function setActiveNavLink() {
+        const currentPage =
+          window.location.pathname.split("/").pop() || "index.html";
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        navLinks.forEach((link) => {
+          const linkHref = link.getAttribute("href");
+          // Remove active class from all links
+          link.classList.remove("active");
+
+          // Check if this link matches current page
+          if (linkHref === currentPage) {
+            link.classList.add("active");
+          }
+
+          // Special case for index.html (home page)
+          if (
+            currentPage === "" ||
+            (currentPage === "index.html" && linkHref === "index.html")
+          ) {
+            link.classList.add("active");
+          }
+        });
+      }
+
+      // Call when page loads
+      document.addEventListener("DOMContentLoaded", setActiveNavLink);
+    </script>
+
+    <script>
+      // Advanced Back to Top Button with Progress
+      function initBackToTop() {
+        const backToTopButton = document.getElementById("backToTop");
+        const progressFill = document.querySelector(".progress-circle-fill");
+        const circumference = 138.16; // 2 * π * 22
+
+        // Show/hide button and update progress
+        function toggleBackToTop() {
+          const scrollTop = window.pageYOffset;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const scrollProgress = (scrollTop / docHeight) * 100;
+
+          if (scrollTop > 300) {
+            backToTopButton.classList.add("visible");
+            // Update progress circle
+            const offset =
+              circumference - (scrollProgress / 100) * circumference;
+            progressFill.style.strokeDashoffset = offset;
+          } else {
+            backToTopButton.classList.remove("visible");
+            progressFill.style.strokeDashoffset = circumference;
+          }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+          backToTopButton.classList.add("bounce");
+
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+
+          setTimeout(() => {
+            backToTopButton.classList.remove("bounce");
+          }, 1000);
+        }
+
+        // Event listeners
+        window.addEventListener("scroll", toggleBackToTop);
+        backToTopButton.addEventListener("click", scrollToTop);
+
+        // Initial check
+        toggleBackToTop();
+      }
+
+      document.addEventListener("DOMContentLoaded", initBackToTop);
+    </script>
+
+    <!-- Advanced Back to Top Button with Progress -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+      <svg class="progress-circle" width="50" height="50">
+        <circle
+          class="progress-circle-background"
+          cx="25"
+          cy="25"
+          r="22"
+        ></circle>
+        <circle class="progress-circle-fill" cx="25" cy="25" r="22"></circle>
+      </svg>
+      <i class="fas fa-chevron-up"></i>
+    </button>
+  </body>
+</html>

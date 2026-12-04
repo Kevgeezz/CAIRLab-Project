@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAIRLab - Cybersecurity and AI Research Laboratory</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;700&family=Work+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- AOS (Animate on Scroll) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body data-theme="light">
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <img
+              src="https://www.brianknows.org/brian_logo.png"
+              alt="CAIRLab Logo"
+              class="logo-img"
+            />
+            <span class="logo-text">CAIRLab</span>
+          </div>
+
+          <ul class="nav-links ms-auto" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Themes.html">Themes</a></li>
+            <li><a href="Projects.html">Projects</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="Scholarships.html">Apply For Scholarship</a></li>
+            <li>
+              <button
+                class="btn-involved"
+                onclick="window.location.href='Contact.html'"
+              >
+                Get Involved
+              </button>
+            </li>
+          </ul>
+          <div class="nav-controls">
+            <button
+              class="mobile-nav-toggle"
+              id="mobileNavToggle"
+              aria-label="Toggle Navigation"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <label class="cosmic-toggle">
+              <input class="toggle" type="checkbox" />
+              <div class="slider">
+                <div class="cosmos"></div>
+                <div class="energy-line"></div>
+                <div class="energy-line"></div>
+                <div class="energy-line"></div>
+                <div class="toggle-orb">
+                  <div class="inner-orb"></div>
+                  <div class="ring"></div>
+                </div>
+                <div class="particles">
+                  <div style="--angle: 30deg" class="particle"></div>
+                  <div style="--angle: 60deg" class="particle"></div>
+                  <div style="--angle: 90deg" class="particle"></div>
+                  <div style="--angle: 120deg" class="particle"></div>
+                  <div style="--angle: 150deg" class="particle"></div>
+                  <div style="--angle: 180deg" class="particle"></div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="hero-content">
+              <div
+                class="project-label"
+                data-aos="fade-left"
+                data-aos-delay="0.6s"
+              >
+                CYBERSECURITY AND ARTIFICIAL INTELLIGENCE RESEARCH LABORATORY
+                (CAIRLab)
+              </div>
+              <h1
+                class="main-heading"
+                data-aos="fade-right"
+                data-aos-delay="0.9s"
+              >
+                Advancing <span class="highlight">AI</span> for Cybersecurity
+                Innovation
+              </h1>
+              <button
+                class="btn-started"
+                data-aos="fade-up"
+                data-aos-delay="1.2s"
+                onclick="window.location.href='Themes.html'"
+              >
+                Get Started
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="radar-container">
+              <div class="radar-dish">
+                <div class="radar-grid"></div>
+                <div class="radar-sweep">
+                  <div class="sweep-arm"></div>
+                  <div class="sweep-glow"></div>
+                </div>
+                <div class="radar-center"></div>
+                <div class="radar-dots" id="radarDots"></div>
+                <div class="radar-labels">
+                  <div class="radar-label radar-label-n">SignTalk</div>
+                  <div class="radar-label radar-label-e">SecureAi</div>
+                  <div class="radar-label radar-label-s">
+                    Food Sustainability
+                  </div>
+                  <div class="radar-label radar-label-w">SignTalk</div>
+                </div>
+              </div>
+
+              <div
+                class="floating-lab-images lab-img-1"
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay="200"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400"
+                  alt="Lab"
+                />
+              </div>
+              <div
+                class="floating-lab-images lab-img-2"
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay="400"
+              >
+                <img src="images/SecureAi.png" alt="SecureAI" />
+              </div>
+              <div
+                class="floating-lab-images lab-img-3"
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay="600"
+              >
+                <img
+                  src="https://cognitiwe.ai/wp-content/uploads/2022/01/Sustainabilty-with-AI-1024x918.png"
+                  alt="Ai for Food Sustainability"
+                />
+              </div>
+
+              <div
+                class="floating-lab-images lab-img-4"
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay="300"
+              >
+                <img
+                  src="https://www.barrybros.com/wp-content/uploads/2023/03/Artificial-Intelligence-Depositphotos_605786810_S.jpg"
+                  alt="Data Analysis"
+                />
+              </div>
+              <div
+                class="floating-lab-images lab-img-5"
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay="500"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=400"
+                  alt="Programming"
+                />
+              </div>
+              <div class="floating-lab-images lab-img-6">
+                <img
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400"
+                  alt="Research"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+      <div class="container-fluid py-5">
+        <div class="container py-5">
+          <!-- Floating elements -->
+          <div class="service-floating"></div>
+          <div class="service-floating"></div>
+          <div class="service-floating"></div>
+
+          <div class="text-center">
+            <div class="title" data-aos="fade-up" data-aos-delay="0.1s">
+              <div class="title-center">
+                <h5>Our Expertise</h5>
+                <h1>Thematic areas & Projects</h1>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 1: TrustWorthy & SecureAI -->
+          <div
+            class="service-item service-item-left s-one"
+            data-aos="fade-left"
+            data-aos-delay="0.2s"
+          >
+            <div class="row g-0 align-items-center">
+              <div class="col-md-5">
+                <div
+                  class="service-img p-5"
+                  data-aos="fade-right"
+                  data-aos-delay="0.5s"
+                >
+                  <img
+                    class="img-fluid rounded-circle"
+                    src="https://plus.unsplash.com/premium_photo-1676618539987-12b7c8a8ae61?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="AI Security"
+                  />
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="service-text px-5 px-md-0 py-md-5">
+                  <h3 class="text-uppercase">TrustWorthy & SecureAI</h3>
+                  <p class="mb-4">
+                    Our research focuses on building resilient AI models that
+                    safeguard digital assets, automate threat analysis, and
+                    adapt to evolving attack patterns. We develop secure,
+                    trustworthy AI systems to defend against adversarial attacks
+                    and ensure robust, privacy-preserving learning across
+                    distributed environments.
+                  </p>
+
+                  <!-- Project Pills -->
+                  <div class="project-pills mb-4">
+                    <span class="project-pill">Adversarial ML Defense</span>
+                    <span class="project-pill">SecureAi</span>
+                    <span class="project-pill">AI Model Verification</span>
+                    <span class="project-pill">Secure Federated Learning</span>
+                  </div>
+
+                  <a
+                    class="btn btn-outline-primary border-2 px-4"
+                    href="Themes.html#thematic-area-1"
+                    data-aos="fade-up"
+                    data-aos-delay="0.5s"
+                    >Explore <i class="fas fa-arrow-right ms-1"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 2: AI-Driven Cyber Defense & Threat Intelligence -->
+          <div
+            class="service-item service-item-right s-two"
+            data-aos="fade-right"
+            data-aos-delay="300"
+          >
+            <div class="row g-0 align-items-center">
+              <div class="col-md-5 order-md-1 text-md-end">
+                <div
+                  class="service-img p-5"
+                  data-aos="fade-left"
+                  data-aos-delay="600"
+                >
+                  <img
+                    class="img-fluid rounded-circle"
+                    src="https://plus.unsplash.com/premium_photo-1700830328048-b49d902cf04a?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Data Protection"
+                  />
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="service-text px-5 px-md-0 py-md-5 text-md-end">
+                  <h3 class="text-uppercase">
+                    AI-Driven Cyber Defense & Threat Intelligence
+                  </h3>
+                  <p class="mb-4">
+                    Harnessing AI to automate cyber threat detection, analyze
+                    malware, and predict emerging risks. Our research delivers
+                    intelligent defense systems for real-time monitoring,
+                    anomaly detection, and proactive threat intelligence.
+                  </p>
+
+                  <!-- Project Pills -->
+                  <div class="project-pills mb-4 justify-content-end">
+                    <span class="project-pill">Real-time Threat Detection</span>
+                    <span class="project-pill">Malware Analysis AI</span>
+                    <span class="project-pill">Network Anomaly Detection</span>
+                    <span class="project-pill">Cyber Threat Forecasting</span>
+                  </div>
+
+                  <a
+                    class="btn btn-outline-primary border-2 px-4"
+                    href="Themes.html#thematic-area-2"
+                    data-aos="fade-up"
+                    data-aos-delay="0.5"
+                    >Learn More <i class="fas fa-arrow-right ms-1"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 3: Privacy & Security in Critical Infrastructures -->
+          <div
+            class="service-item service-item-left s-three"
+            data-aos="fade-left"
+            data-aos-delay="400"
+          >
+            <div class="row g-0 align-items-center">
+              <div class="col-md-5">
+                <div
+                  class="service-img p-5"
+                  data-aos="fade-right"
+                  data-aos-delay="700"
+                >
+                  <img
+                    class="img-fluid rounded-circle"
+                    src="https://images.unsplash.com/photo-1679091131773-50f3cd76d7c3?q=80&w=731&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Threat Intelligence"
+                  />
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="service-text px-5 px-md-0 py-md-5">
+                  <h3 class="text-uppercase">
+                    Privacy & Security in Critical Infrastructures
+                  </h3>
+                  <p class="mb-4">
+                    Securing next-generation infrastructures with AI-driven
+                    privacy and protection. We develop frameworks for IoT, 5G,
+                    healthcare, and energy systems to ensure data integrity,
+                    resilience, and regulatory compliance.
+                  </p>
+
+                  <!-- Project Pills -->
+                  <div class="project-pills mb-4">
+                    <span class="project-pill">IoT Security Framework</span>
+                    <span class="project-pill">5G Network Protection</span>
+                    <span class="project-pill">Healthcare Data Privacy</span>
+                    <span class="project-pill">Energy</span>
+                  </div>
+
+                  <a
+                    class="btn btn-outline-primary border-2 px-4"
+                    href="Themes.html#thematic-area-3"
+                    data-aos="fade-up"
+                    data-aos-delay="3s"
+                    >View More <i class="fas fa-arrow-right ms-1"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 4: AI-Driven Cyber Defense & Threat Intelligence -->
+          <div
+            class="service-item service-item-right s-four"
+            data-aos="fade-right"
+            data-aos-delay="300"
+          >
+            <div class="row g-0 align-items-center">
+              <div class="col-md-5 order-md-1 text-md-end">
+                <div
+                  class="service-img p-5"
+                  data-aos="fade-left"
+                  data-aos-delay="600"
+                >
+                  <img
+                    class="img-fluid rounded-circle"
+                    src="https://images.unsplash.com/photo-1717501220725-83f151c447e7?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Data Protection"
+                  />
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="service-text px-5 px-md-0 py-md-5 text-md-end">
+                  <h3 class="text-uppercase">
+                    Emerging Frontiers: Quantum-safe, Generative AI Security,
+                    and Policy/Ethics
+                  </h3>
+                  <p class="mb-4">
+                    Exploring quantum-resistant cryptography, generative AI
+                    security, and ethical frameworks. Our research shapes the
+                    future of secure, responsible AI through policy, standards,
+                    and advanced technologies.
+                  </p>
+
+                  <!-- Project Pills -->
+                  <div class="project-pills mb-4 justify-content-end">
+                    <span class="project-pill">Real-time Threat Detection</span>
+                    <span class="project-pill">Malware Analysis AI</span>
+                    <span class="project-pill">Network Anomaly Detection</span>
+                    <span class="project-pill">Cyber Threat Forecasting</span>
+                  </div>
+
+                  <a
+                    class="btn btn-outline-primary border-2 px-4"
+                    href="Themes.html#thematic-area-4"
+                    data-aos="fade-up"
+                    data-aos-delay="0.5"
+                    >Learn More <i class="fas fa-arrow-right ms-1"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 5: Responsible and Human-Centered AI -->
+          <div
+            class="service-item service-item-left s-five"
+            data-aos="fade-left"
+            data-aos-delay="400"
+          >
+            <div class="row g-0 align-items-center">
+              <div class="col-md-5">
+                <div
+                  class="service-img p-5"
+                  data-aos="fade-right"
+                  data-aos-delay="700"
+                >
+                  <img
+                    class="img-fluid rounded-circle"
+                    src="https://plus.unsplash.com/premium_photo-1743581340431-2e5048d49a96?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Threat Intelligence"
+                  />
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="service-text px-5 px-md-0 py-md-5">
+                  <h3 class="text-uppercase">
+                    Responsible and Human-Centered Artificial Intelligence
+                  </h3>
+                  <p class="mb-4">
+                    Advancing explainable, fair, and transparent AI systems. We
+                    prioritize human-centered design, bias mitigation, and
+                    collaborative frameworks for trustworthy technology.
+                  </p>
+
+                  <!-- Project Pills -->
+                  <div class="project-pills mb-4">
+                    <span class="project-pill">Explainable AI (XAI)</span>
+                    <span class="project-pill"
+                      >Bias Detection & Mitigation</span
+                    >
+                    <span class="project-pill">SignTalk</span>
+                  </div>
+
+                  <a
+                    class="btn btn-outline-primary border-2 px-4"
+                    href="Themes.html#thematic-area-5"
+                    data-aos="fade-up"
+                    data-aos-delay="3s"
+                    >View Research <i class="fas fa-arrow-right ms-1"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curve Divider -->
+      <svg
+        class="curve-divider"
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,40 C360,120 1080,0 1440,80 L1440,120 L0,120 Z"
+          fill="#00957c"
+        ></path>
+      </svg>
+    </section>
+
+    <!-- About Start -->
+    <section id="about" class="about-section py-5">
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="row g-5 align-items-center">
+            <!-- Left Image Column -->
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+              <div class="about-img">
+                <img
+                  class="img-fluid mb-3 rounded"
+                  src="https://thedatascientist.com/wp-content/uploads/2023/09/BP-AI-in-Agriculture-The-Future-of-Farming_body-im-3.jpg"
+                  alt=""
+                />
+                <img
+                  class="img-fluid rounded"
+                  src="https://plus.unsplash.com/premium_photo-1676618539983-d1a95978fd7d?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  alt=""
+                />
+              </div>
+            </div>
+
+            <!-- Right Text Column -->
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+              <h4 class="section-title">About Us</h4>
+              <h1 class="display-5 mb-4">
+                Cybersecurity & AI Research for a Safer Digital Future
+              </h1>
+              <p>
+                The Cybersecurity and Artificial Intelligence Research
+                Laboratory (CAIRLab) is dedicated to advancing the frontiers of
+                AI and digital security. Our mission is to develop innovative
+                solutions that protect data, empower communities, and drive
+                responsible technology adoption.
+              </p>
+              <p class="mb-4">
+                Our multidisciplinary team collaborates on projects ranging from
+                adversarial machine learning to explainable AI,
+                privacy-preserving systems, and real-world cybersecurity
+                applications. We believe in ethical research, transparency, and
+                making a positive impact through technology.
+              </p>
+
+              <!-- Counter + Button -->
+              <div class="d-flex align-items-center mb-4">
+                <div
+                  class="d-flex flex-shrink-0 align-items-center justify-content-center border border-5 border-primary"
+                  style="width: 120px; height: 120px"
+                >
+                  <h1 class="display-1 mb-n2 counter" data-target="9">0</h1>
+                </div>
+                <div class="ps-4">
+                  <h3>Years</h3>
+                  <h3>Research</h3>
+                  <h3 class="mb-0">Excellence</h3>
+                </div>
+              </div>
+
+              <a
+                class="btn btn-outline-primary py-3 px-5"
+                style="border-radius: 0px"
+                href="About.html"
+              >
+                Read More
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About End -->
+
+    <!-- why Start -->
+    <section id="why" class="why-section py-5">
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+              <h5 class="text-primary mb-2 hight"># Why CAIRLab?</h5>
+              <h1 class="display-5 mb-4">
+                Why Collaborate With
+                <span class="text-primary hight">CAIRLab</span>?
+              </h1>
+              <p class="mb-4">
+                CAIRLab is dedicated to advancing cybersecurity and artificial
+                intelligence research for a safer digital future. We foster
+                innovation, ethical AI, and impactful solutions for real-world
+                challenges.
+              </p>
+              <h5 class="mb-3">
+                <i class="far fa-check-circle me-3 hight"></i>
+                Cutting-Edge AI & Security Research
+              </h5>
+              <h5 class="mb-3">
+                <i class="far fa-check-circle me-3 hight"></i>
+                Multidisciplinary Expert Team
+              </h5>
+              <h5 class="mb-3">
+                <i class="far fa-check-circle me-3 hight"></i>
+                Industry & Community Partnerships
+              </h5>
+              <h5 class="mb-3">
+                <i class="far fa-check-circle text-primary me-3 hight"></i>
+                Commitment to Ethical Technology
+              </h5>
+              <a class="btn py-3 px-5 mt-3 why-btn" href="Themes.html"
+                >Read More</a
+              >
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+              <div class="img-border">
+                <img
+                  class="img-fluid rounded-3 shadow"
+                  src="https://plus.unsplash.com/premium_photo-1701179596614-9c64f50cda76?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  alt="CAIRLab Research"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- why End -->
+
+    <!-- Facts Start -->
+    <div
+      class="container-xxl bg-primary facts my-5 py-5"
+      data-aos="fade-In"
+      data-aos-delay="100"
+    >
+      <div class="container py-5">
+        <div class="row g-4 row-cols-2 row-cols-md-2 row-cols-lg-4">
+          <div
+            class="col-md-6 col-lg-3 text-center"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <i class="fas fa-flask fa-3x text-white mb-3"></i>
+            <h1 class="text-white mb-2 counter" data-target="9">0</h1>
+            <p class="text-white mb-0">Years of Research Excellence</p>
+          </div>
+          <div
+            class="col-md-6 col-lg-3 text-center"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
+            <i class="fas fa-project-diagram fa-3x text-white mb-3"></i>
+            <h1 class="text-white mb-2 counter" data-target="15">0</h1>
+            <p class="text-white mb-0">Active Research Projects</p>
+          </div>
+          <div
+            class="col-md-6 col-lg-3 text-center"
+            data-aos="fade-up"
+            data-aos-delay="600"
+          >
+            <i class="fas fa-users fa-3x text-white mb-3"></i>
+            <h1 class="text-white mb-2 counter" data-target="20">0</h1>
+            <p class="text-white mb-0">Expert Team Members</p>
+          </div>
+          <div
+            class="col-md-6 col-lg-3 text-center"
+            data-aos="fade-up"
+            data-aos-delay="800"
+          >
+            <i class="fas fa-award fa-3x text-white mb-3"></i>
+            <h1 class="text-white mb-2 counter" data-target="5">0</h1>
+            <p class="text-white mb-0">Awards & Recognitions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Facts End -->
+
+    <!-- Partners Start -->
+    <section id="partners" class="partners-section py-5">
+      <div class="container py-5 text-center">
+        <h5 class="text-primary mb-2" data-aos="fade-up"># Our Partners</h5>
+        <h1 class="display-5 mb-5" data-aos="fade-up" data-aos-delay="100">
+          Trusted By Our
+          <span class="partners-header" style="color: #198754"
+            >Partners & Sponsors</span
+          >
+        </h1>
+
+        <div class="row justify-content-center g-3">
+          <!-- Partner Logo 1 -->
+          <div
+            class="col-4 col-sm-3 col-md-2 mb-4"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <div class="partner-card">
+              <img
+                src="https://rail.knust.edu.gh/wp-content/uploads/2025/08/cropped-RAIL-Logo-colour-scaled-1-300x145.png"
+                alt="IEEE"
+                class="partner-logo"
+              />
+            </div>
+          </div>
+
+          <!-- Partner Logo 2 -->
+          <div
+            class="col-4 col-sm-3 col-md-2 mb-4"
+            data-aos="zoom-in"
+            data-aos-delay="300"
+          >
+            <div class="partner-card">
+              <img src="images/rail.png" alt="NVIDIA" class="partner-logo" />
+            </div>
+          </div>
+
+          <!-- Partner Logo 3 -->
+          <div
+            class="col-4 col-sm-3 col-md-2 mb-4"
+            data-aos="zoom-in"
+            data-aos-delay="400"
+          >
+            <div class="partner-card">
+              <img
+                src="https://tse3.mm.bing.net/th/id/OIP.D_Eff2jyV0nHzpjkp3wQpgHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt="Google Cloud"
+                class="partner-logo"
+              />
+            </div>
+          </div>
+
+          <!-- Partner Logo 4 -->
+          <div
+            class="col-4 col-sm-3 col-md-2 mb-4"
+            data-aos="zoom-in"
+            data-aos-delay="500"
+          >
+            <div class="partner-card">
+              <img src="images/NSec.jpg" alt="Microsoft" class="partner-logo" />
+            </div>
+          </div>
+
+          <!-- Partner Logo 5 -->
+          <div
+            class="col-4 col-sm-3 col-md-2 mb-4"
+            data-aos="zoom-in"
+            data-aos-delay="600"
+          >
+            <div class="partner-card">
+              <img
+                src="https://th.bing.com/th/id/R.21e1dd48ca4528950932b737adb48c08?rik=p%2bT5GzWLUWy9iw&pid=ImgRaw&r=0"
+                alt="Intel"
+                class="partner-logo"
+              />
+            </div>
+          </div>
+
+          <!-- Partner Logo 6 -->
+          <div
+            class="col-4 col-sm-3 col-md-2 mb-4"
+            data-aos="zoom-in"
+            data-aos-delay="700"
+          >
+            <div class="partner-card">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Bureau_of_National_Investigations_%28BNI%29_logo.jpg"
+                alt="OpenAI"
+                class="partner-logo"
+              />
+            </div>
+          </div>
+
+          <!-- Funder (Distinct Highlight) -->
+          <div
+            class="col-12 col-md-6 col-lg-4 d-flex align-items-center justify-content-center mb-4"
+            data-aos="zoom-in"
+            data-aos-delay="800"
+          >
+            <div
+              class="partner-card funder-card d-flex flex-row align-items-center p-2"
+              style="gap: 1rem"
+            >
+              <span class="funder-badge" style="white-space: nowrap"
+                >Funder</span
+              >
+              <img
+                src="https://th.bing.com/th/id/R.3ddb4afee59a4c21b682ff63cbbc8e93?rik=jjNNgTyVtJKFFg&riu=http%3a%2f%2fsenvol.com%2fwp-content%2fuploads%2f2016%2f09%2fOffice_of_Naval_Research_Official_Logo-768x768.png&ehk=tOleJ5ovf6qUnsm1wx4efbCEO17DaXNisitcAJ9ohak%3d&risl=&pid=ImgRaw&r=0"
+                alt="European Union"
+                class="partner-logo"
+                style="width: 100px; height: auto"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Partners End -->
+
+    <!-- Team Section -->
+    <section id="team" class="team-section py-5">
+      <!-- Animated Background Elements -->
+      <div class="team-bg-elements">
+        <div class="floating-node node-1"></div>
+        <div class="floating-node node-2"></div>
+        <div class="floating-node node-3"></div>
+        <div class="floating-node node-4"></div>
+        <div class="network-lines"></div>
+      </div>
+
+      <div class="container-xxl py-5">
+        <div class="container">
+          <!-- Section Header -->
+          <div class="text-center mb-5" data-aos="fade-up" data-aos-delay="100">
+            <h5 class="text-primary mb-2">Our Brilliant Minds</h5>
+            <h1 class="display-5 mb-4 myc">Meet The CAIRLab Team</h1>
+            <p class="lead">
+              A multidisciplinary team of experts pushing the boundaries of AI
+              and cybersecurity research
+            </p>
+          </div>
+          <!-- Team Filter -->
+          <div
+            class="team-filter text-center mb-5"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <!-- Desktop view - button group -->
+            <div class="d-none d-md-block">
+              <div class="btn-group" role="group">
+                <input
+                  type="radio"
+                  class="btn-check"
+                  name="team-filter"
+                  id="filter-all"
+                  checked
+                />
+                <label class="btn btn-outline-primary" for="filter-all"
+                  >All Members</label
+                >
+
+                <input
+                  type="radio"
+                  class="btn-check"
+                  name="team-filter"
+                  id="filter-leadership"
+                />
+                <label class="btn btn-outline-primary" for="filter-leadership"
+                  >Leadership</label
+                >
+
+                <input
+                  type="radio"
+                  class="btn-check"
+                  name="team-filter"
+                  id="filter-researchers"
+                />
+                <label class="btn btn-outline-primary" for="filter-researchers"
+                  >Researchers</label
+                >
+
+                <input
+                  type="radio"
+                  class="btn-check"
+                  name="team-filter"
+                  id="filter-developers"
+                />
+                <label class="btn btn-outline-primary" for="filter-developers"
+                  >Developers</label
+                >
+
+                <input
+                  type="radio"
+                  class="btn-check"
+                  name="team-filter"
+                  id="filter-students"
+                />
+                <label class="btn btn-outline-primary" for="filter-students"
+                  >Students</label
+                >
+              </div>
+            </div>
+
+            <!-- Mobile view - dropdown -->
+            <div class="d-md-none">
+              <select
+                class="form-select team-filter-dropdown mx-auto"
+                style="max-width: 280px"
+                aria-label="Filter team members"
+              >
+                <option value="all" selected>All Members</option>
+                <option value="leadership">Leadership</option>
+                <option value="researchers">Researchers</option>
+                <option value="developers">Developers</option>
+                <option value="students">Students</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Team Grid -->
+          <div class="row g-4 team-grid" id="teamContainer">
+            <!-- Team Member 1 - Director -->
+            <div
+              class="col-xl-3 col-lg-4 col-md-6 team-member"
+              data-category="leadership"
+            >
+              <div class="team-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="member-image">
+                  <img
+                    src="https://www.pinclipart.com/picdir/middle/188-1889934_nomad-clip-art.png"
+                    alt="Dr. Sarah Chen"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <div class="social-links">
+                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                      <a href="#"><i class="fab fa-twitter"></i></a>
+                      <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                  </div>
+                  <div class="member-badge">Director</div>
+                </div>
+                <div class="member-info">
+                  <h4>Dr. Emmanuel Ahene</h4>
+                  <p class="role">SignTalk Researcher</p>
+                  <p class="expertise">AI Security, Adversarial ML</p>
+                  <div class="member-stats">
+                    <div class="stat">
+                      <span class="stat-number" data-target="15">1</span>
+                      <span class="stat-label">Publications</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number" data-target="9">1</span>
+                      <span class="stat-label">Years</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="member-details">
+                  <p>
+                    Leading CAIRLab's strategic vision with expertise in
+                    adversarial machine learning and secure AI systems.
+                  </p>
+                  <div class="skills">
+                    <span class="skill-tag">AI Security</span>
+                    <span class="skill-tag">ML Research</span>
+                    <span class="skill-tag">Leadership</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team Member 2 - Senior Researcher -->
+            <div
+              class="col-xl-3 col-lg-4 col-md-6 team-member"
+              data-category="researchers"
+            >
+              <div class="team-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="member-image">
+                  <img
+                    src="https://www.pinclipart.com/picdir/middle/188-1889934_nomad-clip-art.png"
+                    alt="Dr. Marcus Rodriguez"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <div class="social-links">
+                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                      <a href="#"><i class="fab fa-github"></i></a>
+                      <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                  </div>
+                  <div class="member-badge">Senior</div>
+                </div>
+                <div class="member-info">
+                  <h4>Dr.</h4>
+                  <p class="role">Senior Research Scientist</p>
+                  <p class="expertise">Cybersecurity, Threat Intelligence</p>
+                  <div class="member-stats">
+                    <div class="stat">
+                      <span class="stat-number" data-target="12">0</span>
+                      <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number" data-target="7">0</span>
+                      <span class="stat-label">Years</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="member-details">
+                  <p>
+                    Specializing in AI-powered threat detection and
+                    cybersecurity frameworks for critical infrastructure.
+                  </p>
+                  <div class="skills">
+                    <span class="skill-tag">Cybersecurity</span>
+                    <span class="skill-tag">Threat Intel</span>
+                    <span class="skill-tag">Network Security</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team Member 3 - AI Developer -->
+            <div
+              class="col-xl-3 col-lg-4 col-md-6 team-member"
+              data-category="developers"
+            >
+              <div class="team-card" data-aos="flip-left" data-aos-delay="400">
+                <div class="member-image">
+                  <img
+                    src="https://www.pinclipart.com/picdir/middle/188-1889934_nomad-clip-art.png"
+                    alt="Alex Thompson"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <div class="social-links">
+                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                      <a href="#"><i class="fab fa-github"></i></a>
+                      <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                  </div>
+                  <div class="member-badge">Developer</div>
+                </div>
+                <div class="member-info">
+                  <h4>Dr.</h4>
+                  <p class="role">AI Systems Developer</p>
+                  <p class="expertise">ML Engineering, Secure Development</p>
+                  <div class="member-stats">
+                    <div class="stat">
+                      <span class="stat-number" data-target="8">0</span>
+                      <span class="stat-label">Systems</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number" data-target="5">0</span>
+                      <span class="stat-label">Years</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="member-details">
+                  <p>
+                    Building robust and secure AI systems with focus on
+                    deployment and real-world applications.
+                  </p>
+                  <div class="skills">
+                    <span class="skill-tag">ML Engineering</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Secure Dev</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team Member 4 - Research Scientist -->
+            <div
+              class="col-xl-3 col-lg-4 col-md-6 team-member"
+              data-category="researchers"
+            >
+              <div class="team-card" data-aos="flip-left" data-aos-delay="500">
+                <div class="member-image">
+                  <img
+                    src="https://www.pinclipart.com/picdir/middle/188-1889934_nomad-clip-art.png"
+                    alt="Dr. Priya Sharma"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <div class="social-links">
+                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                      <a href="#"><i class="fab fa-researchgate"></i></a>
+                      <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                  </div>
+                  <div class="member-badge">Researcher</div>
+                </div>
+                <div class="member-info">
+                  <h4>Dr.</h4>
+                  <p class="role">Research Scientist</p>
+                  <p class="expertise">Explainable AI, Privacy</p>
+                  <div class="member-stats">
+                    <div class="stat">
+                      <span class="stat-number" data-target="9">0</span>
+                      <span class="stat-label">Papers</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number" data-target="4">0</span>
+                      <span class="stat-label">Years</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="member-details">
+                  <p>
+                    Focusing on explainable AI and privacy-preserving machine
+                    learning techniques.
+                  </p>
+                  <div class="skills">
+                    <span class="skill-tag">XAI</span>
+                    <span class="skill-tag">Privacy</span>
+                    <span class="skill-tag">Federated Learning</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team Member 5 - PhD Student -->
+            <div
+              class="col-xl-3 col-lg-4 col-md-6 team-member"
+              data-category="students"
+            >
+              <div class="team-card" data-aos="flip-left" data-aos-delay="600">
+                <div class="member-image">
+                  <img
+                    src="https://www.pinclipart.com/picdir/middle/188-1889934_nomad-clip-art.png"
+                    alt="James Kim"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <div class="social-links">
+                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                      <a href="#"><i class="fab fa-github"></i></a>
+                      <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                  </div>
+                  <div class="member-badge">PhD</div>
+                </div>
+                <div class="member-info">
+                  <h4>Dr.</h4>
+                  <p class="role">PhD Candidate</p>
+                  <p class="expertise">Adversarial Attacks, Defense</p>
+                  <div class="member-stats">
+                    <div class="stat">
+                      <span class="stat-number" data-target="3">0</span>
+                      <span class="stat-label">Publications</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number" data-target="2">0</span>
+                      <span class="stat-label">Years</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="member-details">
+                  <p>
+                    Researching robust defenses against adversarial attacks on
+                    deep learning models.
+                  </p>
+                  <div class="skills">
+                    <span class="skill-tag">Adversarial ML</span>
+                    <span class="skill-tag">Deep Learning</span>
+                    <span class="skill-tag">Research</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team Member 6 - Data Scientist -->
+            <div
+              class="col-xl-3 col-lg-4 col-md-6 team-member"
+              data-category="developers"
+            >
+              <div class="team-card" data-aos="flip-left" data-aos-delay="700">
+                <div class="member-image">
+                  <img
+                    src="https://www.pinclipart.com/picdir/middle/188-1889934_nomad-clip-art.png"
+                    alt="Lisa Johnson"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <div class="social-links">
+                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                      <a href="#"><i class="fab fa-kaggle"></i></a>
+                      <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                  </div>
+                  <div class="member-badge">Data Scientist</div>
+                </div>
+                <div class="member-info">
+                  <h4>Dr.</h4>
+                  <p class="role">Data Scientist</p>
+                  <p class="expertise">Data Analysis, Visualization</p>
+                  <div class="member-stats">
+                    <div class="stat">
+                      <span class="stat-number" data-target="6">0</span>
+                      <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number" data-target="3">0</span>
+                      <span class="stat-label">Years</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="member-details">
+                  <p>
+                    Specializing in data analysis, visualization, and building
+                    data pipelines for AI research.
+                  </p>
+                  <div class="skills">
+                    <span class="skill-tag">Data Science</span>
+                    <span class="skill-tag">Visualization</span>
+                    <span class="skill-tag">Python</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team Member 7 - Master's Student -->
+            <div
+              class="col-xl-3 col-lg-4 col-md-6 team-member"
+              data-category="students"
+            >
+              <div class="team-card" data-aos="flip-left" data-aos-delay="800">
+                <div class="member-image">
+                  <img
+                    src="https://www.pinclipart.com/picdir/middle/188-1889934_nomad-clip-art.png"
+                    alt="Michael Brown"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <div class="social-links">
+                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                      <a href="#"><i class="fab fa-github"></i></a>
+                      <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                  </div>
+                  <div class="member-badge">MSc</div>
+                </div>
+                <div class="member-info">
+                  <h4>Dr.</h4>
+                  <p class="role">Master's Researcher</p>
+                  <p class="expertise">NLP, Cybersecurity</p>
+                  <div class="member-stats">
+                    <div class="stat">
+                      <span class="stat-number" data-target="2">0</span>
+                      <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number" data-target="1">0</span>
+                      <span class="stat-label">Year</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="member-details">
+                  <p>
+                    Working on NLP applications for cybersecurity threat
+                    detection and analysis.
+                  </p>
+                  <div class="skills">
+                    <span class="skill-tag">NLP</span>
+                    <span class="skill-tag">Cybersecurity</span>
+                    <span class="skill-tag">Research</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team Member 8 - Security Engineer -->
+            <div
+              class="col-xl-3 col-lg-4 col-md-6 team-member"
+              data-category="developers"
+            >
+              <div class="team-card" data-aos="flip-left" data-aos-delay="900">
+                <div class="member-image">
+                  <img
+                    src="https://www.pinclipart.com/picdir/middle/188-1889934_nomad-clip-art.png"
+                    alt="David Wilson"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <div class="social-links">
+                      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                      <a href="#"><i class="fab fa-github"></i></a>
+                      <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                  </div>
+                  <div class="member-badge">Engineer</div>
+                </div>
+                <div class="member-info">
+                  <h4>Dr.</h4>
+                  <p class="role">Security Engineer</p>
+                  <p class="expertise">System Security, Pentesting</p>
+                  <div class="member-stats">
+                    <div class="stat">
+                      <span class="stat-number" data-target="5">0</span>
+                      <span class="stat-label">Systems</span>
+                    </div>
+                    <div class="stat">
+                      <span class="stat-number" data-target="4">0</span>
+                      <span class="stat-label">Years</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="member-details">
+                  <p>
+                    Developing secure systems and conducting penetration testing
+                    for AI infrastructure.
+                  </p>
+                  <div class="skills">
+                    <span class="skill-tag">Security</span>
+                    <span class="skill-tag">Pentesting</span>
+                    <span class="skill-tag">Infrastructure</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Join Team CTA -->
+          <div
+            class="text-center mt-5"
+            data-aos="fade-up"
+            data-aos-delay="1000"
+          >
+            <div class="join-team-cta">
+              <h3 class="mb-4 myc">Want to Join Our Team?</h3>
+              <p class="mb-4">
+                We're always looking for talented researchers, developers, and
+                students passionate about AI and cybersecurity.
+              </p>
+
+              <a
+                href="Contact.html"
+                class="btn btn-outline-primary btn-lg px-5 py-3"
+                >Get Involved!</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+      <div class="container py-5">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-about">
+              <div class="d-flex align-items-center mb-3">
+                <img
+                  src="https://www.brianknows.org/brian_logo.png"
+                  alt="CAIRLab Logo"
+                  class="logo-img me-2"
+                />
+                <h4 class="text-white m-0">CAIRLab</h4>
+              </div>
+              <p class="mb-4">
+                Advancing AI for Cybersecurity Innovation through cutting-edge
+                research and development.
+              </p>
+              <div class="d-flex pt-2">
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-twitter"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-links">
+              <h4 class="text-white mb-4">Quick Links</h4>
+              <div class="d-flex flex-column">
+                <a href="index.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Home</a
+                >
+                <a href="About.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>About</a
+                >
+                <a href="Themes.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Themes</a
+                >
+                <a href="Project.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Projects</a
+                >
+                <a href="Contact.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Contact</a
+                >
+                <a href="Scholarships.html" class="text-white-50"
+                  ><i class="fa fa-angle-right me-2"></i>Apply For
+                  Scholarship</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-newsletter">
+              <h4 class="text-white mb-4">Newsletter</h4>
+              <p class="text-white-50 mb-4">
+                Subscribe to our newsletter for the latest research updates and
+                news.
+              </p>
+              <div class="position-relative">
+                <input
+                  type="text"
+                  class="form-control border-0 w-100 py-3 ps-4 pe-5"
+                  placeholder="Your email"
+                />
+                <button
+                  type="button"
+                  class="btn btn-primary py-2 px-3 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Sign Up
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="copyright">
+          <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="mb-0">
+                &copy; <span id="currentYear"></span> CAIRLab. All Rights
+                Reserved.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a
+      href="#"
+      class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"
+      style="
+        display: none;
+        position: fixed;
+        bottom: 40px;
+        right: 40px;
+        z-index: 999;
+      "
+      id="backToTopBtn"
+      aria-label="Back to Top"
+      ><i class="bi bi-arrow-up"></i
+    ></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: false,
+        mirror: false,
+      });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Mobile navigation toggle
+      const mobileNavToggle = document.getElementById("mobileNavToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileNavToggle.addEventListener("click", () => {
+        mobileNavToggle.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      const navItems = document.querySelectorAll(".nav-links a");
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          mobileNavToggle.classList.remove("active");
+          navLinks.classList.remove("active");
+        });
+      });
+
+      // Theme toggle functionality
+      // Theme toggle functionality
+      const themeToggle = document.querySelector(".cosmic-toggle .toggle");
+      const body = document.body;
+
+      // Check for saved theme preference or default to light
+      const currentTheme = localStorage.getItem("theme") || "light";
+      body.setAttribute("data-theme", currentTheme);
+
+      // Set initial checkbox state
+      if (currentTheme === "dark") {
+        themeToggle.checked = true;
+      }
+
+      themeToggle.addEventListener("change", () => {
+        const newTheme = themeToggle.checked ? "dark" : "light";
+        body.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+      });
+
+      const canvas = document.getElementById("networkCanvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      // Create radar dots (targets)
+      function createRadarDots() {
+        // Clear existing dots
+        radarDots.innerHTML = "";
+
+        // Create new dots
+        const dotCount = 8 + Math.floor(Math.random() * 5);
+
+        for (let i = 0; i < dotCount; i++) {
+          const dot = document.createElement("div");
+          dot.className = "radar-dot";
+
+          // Random position within radar dish
+          const angle = Math.random() * Math.PI * 2;
+          const distance = Math.random() * 40 + 10; // 10% to 50% from center
+
+          const x = 50 + Math.cos(angle) * distance;
+          const y = 50 + Math.sin(angle) * distance;
+
+          dot.style.left = x + "%";
+          dot.style.top = y + "%";
+          dot.style.animationDelay = Math.random() * 2 + "s";
+
+          radarDots.appendChild(dot);
+        }
+
+        // Create radar pings
+        createRadarPing();
+      }
+
+      // Create radar ping effect
+      function createRadarPing() {
+        const ping = document.createElement("div");
+        ping.className = "radar-ping";
+        ping.style.left = "50%";
+        ping.style.top = "50%";
+        radarDots.appendChild(ping);
+
+        setTimeout(() => {
+          ping.remove();
+        }, 2000);
+      }
+
+      // Initialize radar dots
+      createRadarDots();
+
+      // Update radar dots periodically
+      setInterval(createRadarDots, 3000);
+
+      // Parallax effect for floating images
+      document.addEventListener("mousemove", function (e) {
+        const images = document.querySelectorAll(".floating-lab-images");
+        const mouseX = e.clientX / window.innerWidth;
+        const mouseY = e.clientY / window.innerHeight;
+
+        images.forEach((img, index) => {
+          const speed = (index + 1) * 0.03;
+          const x = (mouseX - 0.5) * 30 * speed;
+          const y = (mouseY - 0.5) * 30 * speed;
+          img.style.transform = `translate(${x}px, ${y}px)`;
+        });
+      });
+    </script>
+
+    <script>
+      // Set current year in footer
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+
+    <script>
+      const counters = document.querySelectorAll(".counter");
+      const speed = 50; // smaller = faster
+
+      const animateCounter = (counter) => {
+        counter.innerText = "0"; // reset each time it comes into view
+        const target = +counter.getAttribute("data-target");
+        let count = 0;
+
+        const updateCount = () => {
+          const increment = target / speed;
+          if (count < target) {
+            count += increment;
+            counter.innerText = Math.ceil(count);
+            requestAnimationFrame(updateCount);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        updateCount();
+      };
+
+      // Observer to trigger animation whenever counter is visible
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 } // trigger when half visible
+      );
+
+      counters.forEach((counter) => observer.observe(counter));
+    </script>
+
+    <script>
+      // Team Filter Functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const filterButtons = document.querySelectorAll(
+          'input[name="team-filter"]'
+        );
+        const teamMembers = document.querySelectorAll(".team-member");
+        const teamContainer = document.getElementById("teamContainer");
+
+        filterButtons.forEach((button) => {
+          button.addEventListener("change", function () {
+            const filterValue = this.id.replace("filter-", "");
+
+            teamMembers.forEach((member) => {
+              if (
+                filterValue === "all" ||
+                member.dataset.category === filterValue
+              ) {
+                member.classList.remove("hidden");
+              } else {
+                member.classList.add("hidden");
+              }
+            });
+
+            // Re-trigger AOS animations for visible elements
+            setTimeout(() => {
+              AOS.refresh();
+            }, 500);
+          });
+        });
+
+        // Animate member stats on hover
+        const teamCards = document.querySelectorAll(".team-card");
+        teamCards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            const stats = this.querySelectorAll(".stat-number");
+            stats.forEach((stat) => {
+              const target = parseInt(stat.dataset.target);
+              animateValue(stat, 0, target, 1000);
+            });
+          });
+        });
+
+        function animateValue(element, start, end, duration) {
+          let startTimestamp = null;
+          const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min(
+              (timestamp - startTimestamp) / duration,
+              1
+            );
+            element.innerHTML = Math.floor(progress * (end - start) + start);
+            if (progress < 1) {
+              window.requestAnimationFrame(step);
+            }
+          };
+          window.requestAnimationFrame(step);
+        }
+      });
+
+      // Team Filter Functionality - Fixed Version
+      document.addEventListener("DOMContentLoaded", function () {
+        const filterButtons = document.querySelectorAll(
+          'input[name="team-filter"]'
+        );
+        const teamMembers = document.querySelectorAll(".team-member");
+        const dropdown = document.querySelector(".team-filter-dropdown");
+
+        // Function to filter team members
+        function filterTeamMembers(filterValue) {
+          teamMembers.forEach((member) => {
+            if (
+              filterValue === "all" ||
+              member.dataset.category === filterValue
+            ) {
+              member.style.display = "block";
+              member.classList.remove("hidden");
+            } else {
+              member.style.display = "none";
+              member.classList.add("hidden");
+            }
+          });
+
+          // Re-trigger AOS animations for visible elements
+          setTimeout(() => {
+            AOS.refresh();
+          }, 300);
+        }
+
+        // Radio button event listeners
+        filterButtons.forEach((button) => {
+          button.addEventListener("change", function () {
+            if (this.checked) {
+              const filterValue = this.id.replace("filter-", "");
+              filterTeamMembers(filterValue);
+
+              // Sync with dropdown
+              if (dropdown) {
+                dropdown.value = filterValue;
+              }
+            }
+          });
+        });
+
+        // Dropdown event listener
+        if (dropdown) {
+          dropdown.addEventListener("change", function () {
+            const filterValue = this.value;
+            filterTeamMembers(filterValue);
+
+            // Sync with radio buttons
+            const radioBtn = document.getElementById(`filter-${filterValue}`);
+            if (radioBtn) {
+              radioBtn.checked = true;
+            }
+          });
+        }
+
+        // Initialize with "All Members" filter
+        filterTeamMembers("all");
+      });
+    </script>
+
+    <script>
+      // Advanced Back to Top Button with Progress
+      function initBackToTop() {
+        const backToTopButton = document.getElementById("backToTop");
+        const progressFill = document.querySelector(".progress-circle-fill");
+        const circumference = 138.16; // 2 * π * 22
+
+        // Show/hide button and update progress
+        function toggleBackToTop() {
+          const scrollTop = window.pageYOffset;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const scrollProgress = (scrollTop / docHeight) * 100;
+
+          if (scrollTop > 300) {
+            backToTopButton.classList.add("visible");
+            // Update progress circle
+            const offset =
+              circumference - (scrollProgress / 100) * circumference;
+            progressFill.style.strokeDashoffset = offset;
+          } else {
+            backToTopButton.classList.remove("visible");
+            progressFill.style.strokeDashoffset = circumference;
+          }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+          backToTopButton.classList.add("bounce");
+
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+
+          setTimeout(() => {
+            backToTopButton.classList.remove("bounce");
+          }, 1000);
+        }
+
+        // Event listeners
+        window.addEventListener("scroll", toggleBackToTop);
+        backToTopButton.addEventListener("click", scrollToTop);
+
+        // Initial check
+        toggleBackToTop();
+      }
+
+      document.addEventListener("DOMContentLoaded", initBackToTop);
+    </script>
+
+    <script>
+      // Add this JavaScript if you want the pills to be interactive
+      document.addEventListener("DOMContentLoaded", function () {
+        const projectPills = document.querySelectorAll(".project-pill");
+
+        projectPills.forEach((pill) => {
+          pill.addEventListener("click", function () {
+            const projectName = this.textContent;
+            // You can add functionality here, like:
+            // - Filtering projects on another page
+            // - Showing a modal with project details
+            // - Navigating to a specific project page
+            console.log(`Clicked on project: ${projectName}`);
+
+            // Example: Add active state
+            this.classList.toggle("active");
+          });
+        });
+      });
+
+      // Project Pills Functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const projectPills = document.querySelectorAll(".project-pill");
+
+        // Project data for each thematic area
+        const projectData = {
+          // TrustWorthy & SecureAI projects
+          "Adversarial ML Defense": {
+            description:
+              "Developing robust defenses against adversarial attacks on machine learning models",
+            status: "active",
+            team: "Dr. Sarah Chen, Alex Thompson",
+            timeline: "2023-2025",
+            link: "projects.html#adversarial-ml",
+          },
+          "Robust AI Training": {
+            description:
+              "Creating training methodologies that produce more resilient AI systems",
+            status: "active",
+            team: "Dr. Marcus Rodriguez",
+            timeline: "2023-2024",
+            link: "projects.html#robust-ai",
+          },
+          "AI Model Verification": {
+            description:
+              "Formal verification techniques for AI system safety and security",
+            status: "upcoming",
+            team: "Dr. Priya Sharma",
+            timeline: "2024-2026",
+            link: "projects.html#ai-verification",
+          },
+          "Secure Federated Learning": {
+            description:
+              "Privacy-preserving distributed learning with security guarantees",
+            status: "active",
+            team: "James Kim, Lisa Johnson",
+            timeline: "2023-2025",
+            link: "projects.html#federated-learning",
+          },
+
+          // AI-Driven Cyber Defense projects
+          "Real-time Threat Detection": {
+            description:
+              "AI-powered real-time monitoring and detection of cyber threats",
+            status: "active",
+            team: "Michael Brown, David Wilson",
+            timeline: "2023-2024",
+            link: "projects.html#threat-detection",
+          },
+          "Malware Analysis AI": {
+            description:
+              "Machine learning systems for automated malware classification and analysis",
+            status: "active",
+            team: "Dr. Marcus Rodriguez",
+            timeline: "2023-2025",
+            link: "projects.html#malware-analysis",
+          },
+          "Network Anomaly Detection": {
+            description:
+              "Anomaly detection in network traffic using deep learning",
+            status: "completed",
+            team: "Alex Thompson",
+            timeline: "2022-2023",
+            link: "projects.html#anomaly-detection",
+          },
+          "Cyber Threat Forecasting": {
+            description: "Predictive analytics for emerging cyber threats",
+            status: "upcoming",
+            team: "Research Team",
+            timeline: "2024-2026",
+            link: "projects.html#threat-forecasting",
+          },
+
+          // Critical Infrastructures projects
+          "IoT Security Framework": {
+            description: "Comprehensive security framework for IoT ecosystems",
+            status: "active",
+            team: "IoT Security Team",
+            timeline: "2023-2025",
+            link: "projects.html#iot-security",
+          },
+          "5G Network Protection": {
+            description: "Security solutions for 5G network infrastructure",
+            status: "active",
+            team: "Network Security Team",
+            timeline: "2023-2024",
+            link: "projects.html#5g-security",
+          },
+          "Healthcare Data Privacy": {
+            description: "Privacy-preserving techniques for healthcare data",
+            status: "active",
+            team: "Dr. Priya Sharma",
+            timeline: "2023-2025",
+            link: "projects.html#healthcare-privacy",
+          },
+          "Smart Grid Security": {
+            description:
+              "Cybersecurity for smart grid and energy infrastructure",
+            status: "upcoming",
+            team: "Critical Infrastructure Team",
+            timeline: "2024-2026",
+            link: "projects.html#smart-grid",
+          },
+          "Medical Device Security": {
+            description:
+              "Security assessment and protection for medical devices",
+            status: "active",
+            team: "Healthcare Security Team",
+            timeline: "2023-2024",
+            link: "projects.html#medical-devices",
+          },
+
+          // Emerging Frontiers projects
+          "Quantum Cryptography": {
+            description: "Post-quantum cryptographic algorithms and protocols",
+            status: "active",
+            team: "Cryptography Research Group",
+            timeline: "2023-2026",
+            link: "projects.html#quantum-crypto",
+          },
+          "Generative AI Security": {
+            description:
+              "Security challenges and solutions for generative AI systems",
+            status: "active",
+            team: "AI Security Team",
+            timeline: "2023-2025",
+            link: "projects.html#genai-security",
+          },
+          "AI Ethics Framework": {
+            description: "Ethical guidelines and frameworks for AI development",
+            status: "active",
+            team: "Ethics Committee",
+            timeline: "2023-2024",
+            link: "projects.html#ai-ethics",
+          },
+          "Policy Development": {
+            description: "AI and cybersecurity policy recommendations",
+            status: "upcoming",
+            team: "Policy Research Group",
+            timeline: "2024-2025",
+            link: "projects.html#policy-dev",
+          },
+          "Blockchain Security": {
+            description:
+              "Security analysis of blockchain and distributed ledger technologies",
+            status: "completed",
+            team: "Blockchain Research Team",
+            timeline: "2022-2023",
+            link: "projects.html#blockchain-security",
+          },
+
+          // Responsible AI projects
+          "Explainable AI (XAI)": {
+            description: "Developing interpretable and explainable AI systems",
+            status: "active",
+            team: "XAI Research Group",
+            timeline: "2023-2025",
+            link: "projects.html#explainable-ai",
+          },
+          "Bias Detection & Mitigation": {
+            description:
+              "Tools and techniques for detecting and mitigating AI bias",
+            status: "active",
+            team: "Fairness Research Team",
+            timeline: "2023-2024",
+            link: "projects.html#bias-mitigation",
+          },
+          "AI Transparency Tools": {
+            description: "Software tools for enhancing AI system transparency",
+            status: "upcoming",
+            team: "Tool Development Team",
+            timeline: "2024-2025",
+            link: "projects.html#transparency-tools",
+          },
+          "Human-AI Collaboration": {
+            description:
+              "Research on effective human-AI teaming and collaboration",
+            status: "active",
+            team: "HCI Research Group",
+            timeline: "2023-2026",
+            link: "projects.html#human-ai",
+          },
+          "Fairness Algorithms": {
+            description:
+              "Algorithms for ensuring fairness in AI decision-making",
+            status: "completed",
+            team: "Algorithm Fairness Team",
+            timeline: "2022-2023",
+            link: "projects.html#fairness-algorithms",
+          },
+        };
+
+        // Create and style project modal(add m to createProjectModal)
+        function createProjectodal() {
+          const modal = document.createElement("div");
+          modal.className = "project-modal";
+          modal.innerHTML = `
+            <div class="project-modal-content">
+                <span class="project-modal-close">&times;</span>
+                <h3 id="project-modal-title"></h3>
+                <div class="project-modal-body">
+                    <p id="project-modal-description"></p>
+                    <div class="project-details">
+                        <div class="project-detail">
+                            <strong>Status:</strong>
+                            <span id="project-modal-status" class="project-status"></span>
+                        </div>
+                        <div class="project-detail">
+                            <strong>Team:</strong>
+                            <span id="project-modal-team"></span>
+                        </div>
+                        <div class="project-detail">
+                            <strong>Timeline:</strong>
+                            <span id="project-modal-timeline"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-modal-actions">
+                    <a href="#" id="project-modal-link" class="btn btn-primary">View Project Details</a>
+                    <button class="btn btn-outline-secondary" id="project-modal-close-btn">Close</button>
+                </div>
+            </div>
+        `;
+          document.body.appendChild(modal);
+
+          // Close modal functionality
+          const closeModal = () => {
+            modal.classList.remove("active");
+            document.body.classList.remove("modal-open");
+          };
+
+          modal
+            .querySelector(".project-modal-close")
+            .addEventListener("click", closeModal);
+          modal
+            .querySelector("#project-modal-close-btn")
+            .addEventListener("click", closeModal);
+
+          // Close modal when clicking outside
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+              closeModal();
+            }
+          });
+
+          // Close modal with Escape key
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.classList.contains("active")) {
+              closeModal();
+            }
+          });
+
+          return modal;
+        }
+
+        // Initialize modal
+        const projectModal = createProjectModal();
+
+        // Add click functionality to pills
+        projectPills.forEach((pill) => {
+          pill.addEventListener("click", function () {
+            const projectName = this.textContent;
+            const project = projectData[projectName];
+
+            if (project) {
+              // Update modal content
+              document.getElementById("project-modal-title").textContent =
+                projectName;
+              document.getElementById("project-modal-description").textContent =
+                project.description;
+              document.getElementById("project-modal-team").textContent =
+                project.team;
+              document.getElementById("project-modal-timeline").textContent =
+                project.timeline;
+
+              // Set status with appropriate styling
+              const statusElement = document.getElementById(
+                "project-modal-status"
+              );
+              statusElement.textContent = project.status;
+              statusElement.className = `project-status status-${project.status}`;
+
+              // Set project link
+              const projectLink = document.getElementById("project-modal-link");
+              projectLink.href = project.link;
+
+              // Show modal
+              projectModal.classList.add("active");
+              document.body.classList.add("modal-open");
+
+              // Add active state to pill
+              projectPills.forEach((p) => p.classList.remove("active"));
+              this.classList.add("active");
+            }
+          });
+        });
+
+        // Filter functionality for projects page (if implemented)
+        function initProjectFilter() {
+          const filterContainer = document.querySelector(".project-filters");
+          if (!filterContainer) return;
+
+          projectPills.forEach((pill) => {
+            pill.addEventListener("click", function () {
+              const projectName = this.textContent;
+              // This would filter projects on a dedicated projects page
+              filterProjectsByThematicArea(projectName);
+            });
+          });
+        }
+
+        function filterProjectsByThematicArea(area) {
+          console.log(`Filtering projects by: ${area}`);
+        }
+
+        // Initialize filter if on projects page
+        initProjectFilter();
+
+        // Add keyboard navigation for accessibility
+        document.addEventListener("keydown", function (e) {
+          if (
+            e.key === "Tab" &&
+            document.activeElement.classList.contains("project-pill")
+          ) {
+            document.activeElement.style.outline = "2px solid var(--primary)";
+            document.activeElement.style.outlineOffset = "2px";
+          }
+        });
+
+        // Remove outline when not focused
+        document.addEventListener("click", function () {
+          projectPills.forEach((pill) => {
+            pill.style.outline = "none";
+          });
+        });
+      });
+    </script>
+
+    <script>
+      // Set active navigation link based on current page
+      function setActiveNavLink() {
+        const currentPage =
+          window.location.pathname.split("/").pop() || "index.html";
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        navLinks.forEach((link) => {
+          const linkHref = link.getAttribute("href");
+          // Remove active class from all links
+          link.classList.remove("active");
+
+          // Check if this link matches current page
+          if (linkHref === currentPage) {
+            link.classList.add("active");
+          }
+
+          // Special case for index.html (home page)
+          if (
+            currentPage === "" ||
+            (currentPage === "index.html" && linkHref === "index.html")
+          ) {
+            link.classList.add("active");
+          }
+        });
+      }
+
+      // Call when page loads
+      document.addEventListener("DOMContentLoaded", setActiveNavLink);
+    </script>
+
+    <!-- Advanced Back to Top Button with Progress -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+      <svg class="progress-circle" width="50" height="50">
+        <circle
+          class="progress-circle-background"
+          cx="25"
+          cy="25"
+          r="22"
+        ></circle>
+        <circle class="progress-circle-fill" cx="25" cy="25" r="22"></circle>
+      </svg>
+      <i class="fas fa-chevron-up"></i>
+    </button>
+  </body>
+</html>

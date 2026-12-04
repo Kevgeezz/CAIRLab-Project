@@ -1,0 +1,62 @@
+{
+    "application_id": "20251010-145454-68e9021e03825",
+    "timestamp": "2025-10-10 14:54:54",
+    "personal_info": {
+        "firstName": "KEVIN",
+        "lastName": "ASANTE",
+        "email": "kevin13asante@gmail.com",
+        "phone": "0544043688",
+        "nationality": "Ghanaian "
+    },
+    "academic_background": {
+        "program": "mphil",
+        "program_name": "MPhil in Cybersecurity",
+        "undergrad": "2025",
+        "postgrad": "2019",
+        "gpa": "3.8"
+    },
+    "research_interests": {
+        "researchArea": "network-security",
+        "researchArea_name": "Network & System Security",
+        "researchStatement": "ggggf",
+        "publications": ""
+    },
+    "files": [
+        {
+            "description": "Personal Statement",
+            "original_name": "Final Documentation.pdf",
+            "saved_name": "1760100894_68e9021e02399_Final_Documentation.pdf",
+            "size": 446992
+        },
+        {
+            "description": "Academic Transcripts",
+            "original_name": "IBMDesign20250728-32-bzw6h9.pdf",
+            "saved_name": "1760100894_68e9021e0291f_IBMDesign20250728-32-bzw6h9.pdf",
+            "size": 74983
+        },
+        {
+            "description": "Certificates & Diplomas",
+            "original_name": "IBMDesign20250728-32-bzw6h9.pdf",
+            "saved_name": "1760100894_68e9021e02b05_IBMDesign20250728-32-bzw6h9.pdf",
+            "size": 74983
+        },
+        {
+            "description": "Recommendation Letters",
+            "original_name": "LOOTBOX_README.pdf",
+            "saved_name": "1760100894_68e9021e02e14_LOOTBOX_README.pdf",
+            "size": 4280
+        },
+        {
+            "description": "Recommendation Letters",
+            "original_name": "Final_IT_Audit_Speaker_Notes.docx",
+            "saved_name": "1760100894_68e9021e02ff5_Final_IT_Audit_Speaker_Notes.docx",
+            "size": 37330
+        },
+        {
+            "description": "CV\/Resume",
+            "original_name": "LOOTBOX_README.docx",
+            "saved_name": "1760100894_68e9021e03426_LOOTBOX_README.docx",
+            "size": 46849
+        }
+    ]
+}

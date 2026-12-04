@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - CAIRLab | Cybersecurity and AI Research</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;700&family=Work+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS (Animate on Scroll) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #00957c;
+        --primary-dark: #007a63;
+        --secondary: #26a0a2;
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8f9fa;
+        --text-primary: #550000;
+        --text-secondary: #666666;
+        --accent: #0056b3;
+      }
+
+      [data-theme="dark"] {
+        --bg-primary: #0a1929;
+        --bg-secondary: #091314;
+        --bg-tertiary: #132f4c;
+        --text-primary: #e3f2fd;
+        --text-secondary: #bbdefb;
+        --accent-color: #64ffda;
+        --header-bg: rgba(10, 25, 47, 0.95);
+        --card-bg: rgba(19, 47, 76, 0.8);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --particle-color: rgba(100, 255, 218, 0.8);
+        --radar-color: #64ffda;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Work Sans", sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Josefin Sans", sans-serif;
+        font-weight: 700;
+      }
+
+      /* Header & Navigation */
+      header {
+        background: transparent;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px var(--shadow-color);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: background 0.5s ease, box-shadow 0.3s ease;
+      }
+
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        overflow: visible !important;
+      }
+
+      
+      .logo {
+        height: 50px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: color 0.3s ease;
+      }
+      
+      .logo-img {
+        height: 60px !important;
+        width: 60px !important;
+        transition: all 0.3s ease;
+      }
+      
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #26a0a2;
+      }
+      
+      /* Mobile adjustments */
+      @media (max-width: 768px) {
+        .logo-img {
+          height: 35px;
+        }
+      
+        .logo-text {
+          font-size: 1.5rem;
+        }
+      }
+      
+      @media (max-width: 576px) {
+        .logo-img {
+          height: 30px;
+        }
+      
+        .logo-text {
+          font-size: 1.3rem;
+        }
+      }
+      
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+        margin: 0;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-weight: 600;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .nav-links a.active {
+        color: #74075a !important;
+        font-weight: 700;
+        background-color: transparent !important;
+        padding: 5px;
+        border-radius: 5px;
+        border-bottom: 3px solid #199c95;
+        font-size: 1.3rem;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .btn-involved {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .btn-involved:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 149, 124, 0.3);
+      }
+
+      .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .mobile-nav-toggle {
+        display: none;
+        flex-direction: column;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .mobile-nav-toggle span {
+        width: 25px;
+        height: 3px;
+        background: var(--text-primary);
+        margin: 3px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+      }
+
+    
+      .cosmic-toggle {
+        width: 70px !important; 
+        height: 35px !important; 
+        transform: scale(0.7);
+        transform-origin: center;
+      }
+
+      .toggle {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, #1a1a2e, #16213e);
+        border-radius: 35px;
+        transition: 0.5s;
+        transform-style: preserve-3d;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5),
+          inset 0 0 15px rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+      }
+
+      .cosmos {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(1px 1px at 10% 10%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 20% 20%, #fff 100%, transparent),
+          radial-gradient(2px 2px at 30% 30%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 40% 40%, #fff 100%, transparent),
+          radial-gradient(2px 2px at 50% 50%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 60% 60%, #fff 100%, transparent),
+          radial-gradient(2px 2px at 70% 70%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 80% 80%, #fff 100%, transparent),
+          radial-gradient(1px 1px at 90% 90%, #fff 100%, transparent);
+        background-size: 200% 200%;
+        opacity: 0.1;
+        transition: 0.5s;
+      }
+
+      .toggle-orb {
+        height: 31px !important; /* Reduced from 62px */
+        width: 31px !important; /* Reduced from 62px */
+        left: 2px !important; /* Reduced from 4px */
+        bottom: 2px !important;
+        bottom: 4px;
+        background: linear-gradient(145deg, #ff6b6b, #4ecdc4);
+        border-radius: 50%;
+        transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        transform-style: preserve-3d;
+        z-index: 2;
+      }
+
+      .inner-orb {
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #fff, #e6e6e6);
+        transition: 0.5s;
+        overflow: hidden;
+      }
+
+      .inner-orb::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          rgba(0, 0, 0, 0.1) 10deg,
+          transparent 20deg
+        );
+        animation: patternRotate 10s linear infinite;
+      }
+
+      .ring {
+        position: absolute;
+        inset: -3px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transition: 0.5s;
+      }
+
+      .toggle:checked + .slider {
+        background: linear-gradient(45deg, #16213e, #1a1a2e);
+      }
+
+      .toggle:checked + .slider .toggle-orb {
+        transform: translateX(35px) rotate(360deg);
+        background: linear-gradient(145deg, #4ecdc4, #45b7af);
+      }
+
+      .toggle:checked + .slider .inner-orb {
+        background: linear-gradient(145deg, #45b7af, #3da89f);
+        transform: scale(0.9);
+      }
+
+      .toggle:checked + .slider .ring {
+        border-color: rgba(78, 205, 196, 0.3);
+        animation: ringPulse 2s infinite;
+      }
+
+      .energy-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(78, 205, 196, 0.5),
+          transparent
+        );
+        transform-origin: left;
+        opacity: 0;
+        transition: 0.5s;
+      }
+
+      .energy-line:nth-child(1) {
+        top: 20%;
+        transform: rotate(15deg);
+      }
+      .energy-line:nth-child(2) {
+        top: 50%;
+        transform: rotate(0deg);
+      }
+      .energy-line:nth-child(3) {
+        top: 80%;
+        transform: rotate(-15deg);
+      }
+
+      .toggle:checked + .slider .energy-line {
+        opacity: 1;
+        animation: energyFlow 2s linear infinite;
+      }
+
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #4ecdc4;
+        border-radius: 50%;
+        opacity: 0;
+      }
+
+      .toggle:checked + .slider .particle {
+        animation: particleBurst 1s ease-out infinite;
+      }
+
+      .particle:nth-child(1) {
+        left: 20%;
+        animation-delay: 0s;
+      }
+      .particle:nth-child(2) {
+        left: 40%;
+        animation-delay: 0.2s;
+      }
+      .particle:nth-child(3) {
+        left: 60%;
+        animation-delay: 0.4s;
+      }
+      .particle:nth-child(4) {
+        left: 80%;
+        animation-delay: 0.6s;
+      }
+      .particle:nth-child(5) {
+        left: 30%;
+        animation-delay: 0.8s;
+      }
+      .particle:nth-child(6) {
+        left: 70%;
+        animation-delay: 1s;
+      }
+
+      /* Анимации */
+      @keyframes ringPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.6;
+        }
+      }
+
+      @keyframes patternRotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes energyFlow {
+        0% {
+          transform: scaleX(0) translateX(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scaleX(1) translateX(50%);
+          opacity: 1;
+        }
+        100% {
+          transform: scaleX(0) translateX(100%);
+          opacity: 0;
+        }
+      }
+
+      @keyframes particleBurst {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(
+              calc(cos(var(--angle)) * 50px),
+              calc(sin(var(--angle)) * 50px)
+            )
+            scale(0);
+          opacity: 0;
+        }
+      }
+
+      /* Hover эффекты */
+      .slider:hover .toggle-orb {
+        filter: brightness(1.2);
+        box-shadow: 0 0 20px rgba(78, 205, 196, 0.5),
+          0 0 40px rgba(78, 205, 196, 0.3);
+      }
+
+      .slider:hover .cosmos {
+        opacity: 0.2;
+        animation: cosmosPan 20s linear infinite;
+      }
+
+      @keyframes cosmosPan {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 200% 200%;
+        }
+      }
+
+      /* Активное состояние */
+      .toggle:active + .slider .toggle-orb {
+        transform: scale(0.95);
+      }
+
+      /* 3D эффект при наведении */
+      .cosmic-toggle:hover .slider {
+        transform: rotateX(10deg) rotateY(10deg);
+      }
+
+      .cosmic-toggle:hover .toggle-orb {
+        transform: translateZ(10px);
+      }
+
+      /* Тень */
+      .toggle:checked + .slider::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at var(--x) var(--y),
+          rgba(78, 205, 196, 0.2),
+          transparent 50%
+        );
+        opacity: 0;
+        animation: glowFollow 2s linear infinite;
+      }
+
+      @keyframes glowFollow {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* About Hero Section */
+      .about-hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 149, 124, 0.3)),
+          url("https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80")
+            center/cover no-repeat;
+        padding: 8rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+        color: white;
+        background-attachment: fixed;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .about-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            circle at 20% 80%,
+            rgba(0, 149, 124, 0.2) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(38, 160, 162, 0.2) 0%,
+            transparent 50%
+          );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+
+      .about-hero .hero-badge {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+      }
+
+      .about-hero .hero-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #26a0a2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .about-hero .hero-subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+
+      /* Update floating elements for dark background */
+      .about-hero .floating-shape {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .about-hero .network-grid {
+        background-image: linear-gradient(
+            90deg,
+            transparent 99%,
+            rgba(255, 255, 255, 0.05) 99%
+          ),
+          linear-gradient(0deg, transparent 99%, rgba(255, 255, 255, 0.05) 99%);
+      }
+
+      .floating-shape {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(0, 149, 124, 0.1);
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .shape-1 {
+        width: 120px;
+        height: 120px;
+        top: 10%;
+        left: 5%;
+        animation-delay: 0s;
+      }
+
+      .shape-2 {
+        width: 80px;
+        height: 80px;
+        top: 60%;
+        right: 10%;
+        animation-delay: 2s;
+      }
+
+      .shape-3 {
+        width: 150px;
+        height: 150px;
+        bottom: 20%;
+        left: 15%;
+        animation-delay: 4s;
+      }
+
+      .network-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(
+            90deg,
+            transparent 99%,
+            rgba(0, 149, 124, 0.05) 99%
+          ),
+          linear-gradient(0deg, transparent 99%, rgba(0, 149, 124, 0.05) 99%);
+        background-size: 50px 50px;
+        animation: gridMove 20s linear infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(180deg);
+        }
+      }
+
+      @keyframes gridMove {
+        0% {
+          background-position: 0 0;
+        }
+        100% {
+          background-position: 50px 50px;
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(0, 149, 124, 0.1);
+        color: var(--primary);
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(0, 149, 124, 0.2);
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+
+      section {
+        overflow: hidden;
+      }
+
+      /* Mission Vision Section */
+      .mission-vision {
+        padding: 6rem 0;
+        background: var(--bg-secondary);
+        position: relative;
+      }
+
+      .mv-card {
+        background: var(--bg-primary);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 1px solid rgba(0, 149, 124, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mv-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+      }
+
+      .mv-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 149, 124, 0.15);
+      }
+
+      .mv-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        color: white;
+        font-size: 2rem;
+      }
+
+      .mv-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+      }
+
+      .mv-text {
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      /* Timeline Section */
+      .timeline-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 149, 124, 0.3)),
+          url("https://images.unsplash.com/photo-1594182878770-c05ece34b1f2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+            center/cover no-repeat;
+        padding: 8rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+        color: white;
+        background-attachment: fixed;
+        min-height: 70vh;
+        width: 100%;
+        align-items: center;
+      }
+
+      .timeline {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .timeline::after {
+        content: "";
+        position: absolute;
+        width: 6px;
+        background: linear-gradient(
+          to bottom,
+          var(--primary),
+          var(--secondary)
+        );
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -3px;
+        border-radius: 10px;
+      }
+
+      .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        width: 50%;
+        box-sizing: border-box;
+      }
+
+      .timeline-item:nth-child(odd) {
+        left: 0;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 50%;
+      }
+
+      .timeline-content {
+        padding: 20px 30px;
+        background: var(--bg-primary);
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(0, 149, 124, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .timeline-content:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 149, 124, 0.15);
+      }
+
+      .timeline-year {
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .timeline-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+      }
+
+      .timeline-desc {
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: var(--primary);
+        border: 4px solid var(--bg-primary);
+        border-radius: 50%;
+        top: 15px;
+        z-index: 1;
+      }
+
+      .timeline-item:nth-child(odd)::after {
+        right: -10px;
+      }
+
+      .timeline-item:nth-child(even)::after {
+        left: -10px;
+      }
+
+      /* Values Section */
+      .values-section {
+        padding: 6rem 0;
+        background: var(--bg-secondary);
+      }
+
+      .value-card {
+        background: var(--bg-primary);
+        border-radius: 15px;
+        padding: 2.5rem;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 1px solid rgba(0, 149, 124, 0.1);
+      }
+
+      .value-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 149, 124, 0.15);
+      }
+
+      .value-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(0, 149, 124, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: var(--primary);
+        font-size: 1.8rem;
+        transition: all 0.3s ease;
+      }
+
+      .value-card:hover .value-icon {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .value-title {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+      }
+
+      .value-desc {
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 6rem 0;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.1;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .cta-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .cta-text {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-cta {
+        background: white;
+        color: var(--primary);
+        border: none;
+        padding: 0.8rem 2.5rem;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        color: var(--primary-dark);
+      }
+
+      /* Footer */
+      /*** Footer ***/
+      @keyframes footerAnimatedBg {
+        0% {
+          background-position: 0 0;
+        }
+
+        100% {
+          background-position: -1000px 0;
+        }
+      }
+
+      .footer {
+        background-image: url(https://demo.htmlcodex.com/2716/laboratory-html-website-template/img/footer.png);
+        background-position: 0px 0px;
+        background-repeat: repeat-x;
+        animation: footerAnimatedBg 50s linear infinite;
+        background-color: #0e1b20 !important;
+      }
+
+      .footer-about {
+        margin-bottom: 2rem;
+      }
+
+      .footer-links h4,
+      .footer-newsletter h4 {
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+      }
+
+      .footer-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-bottom: 0.5rem;
+        display: block;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: white !important;
+        transform: scale(0.95);
+      }
+
+      .copyright {
+        border-top: 1px solid rgba(0, 149, 124, 0.1);
+        padding-top: 2rem;
+        margin-top: 2rem;
+        color: var(--text-secondary);
+      }
+
+      /* Mobile Navigation Fixes */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: var(--bg-primary);
+          flex-direction: column;
+          padding: 1rem 0;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links.active {
+          display: flex;
+          color: var(--text-primary);
+        }
+
+        .nav-controls {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+        }
+
+        .btn-involved {
+          margin: 1rem auto;
+          display: block;
+          width: 200px;
+        }
+
+        .mobile-nav-toggle {
+          display: flex;
+          z-index: 1000;
+        }
+
+        .mobile-nav-toggle.active span:nth-child(1) {
+          transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-nav-toggle.active span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .mobile-nav-toggle.active span:nth-child(3) {
+          transform: rotate(-45deg) translate(6px, -6px);
+        }
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .timeline::after {
+          left: 31px;
+        }
+
+        .timeline-item {
+          width: 100%;
+          padding-left: 70px;
+          padding-right: 25px;
+        }
+
+        .timeline-item:nth-child(even) {
+          left: 0;
+        }
+
+        .timeline-item::after {
+          left: 21px;
+        }
+
+        .mv-card {
+          padding: 2rem;
+        }
+      }
+
+      /* Dark theme adjustments */
+      [data-theme="dark"] .mv-card,
+      [data-theme="dark"] .timeline-content,
+      [data-theme="dark"] .value-card {
+        background: var(--bg-secondary);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      [data-theme="dark"] .floating-shape {
+        background: rgba(0, 149, 124, 0.05);
+      }
+
+      [data-theme="dark"] .network-grid {
+        background-image: linear-gradient(
+            90deg,
+            transparent 99%,
+            rgba(0, 149, 124, 0.03) 99%
+          ),
+          linear-gradient(0deg, transparent 99%, rgba(0, 149, 124, 0.03) 99%);
+      }
+
+      /* Advanced Back to Top Button with Progress */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: #e41779;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 15px rgba(0, 149, 124, 0.3);
+        transition: all 0.3s ease;
+        opacity: 0;
+        visibility: hidden;
+        z-index: 999;
+        transform: translateY(20px);
+        overflow: hidden;
+      }
+
+      .back-to-top .progress-circle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .back-to-top .progress-circle-background {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.2);
+        stroke-width: 2;
+      }
+
+      .back-to-top .progress-circle-fill {
+        fill: none;
+        stroke: red;
+        stroke-width: 6;
+        stroke-dasharray: 138.16; /* 2 * π * 22 */
+        stroke-dashoffset: 138.16;
+        transition: stroke-dashoffset 0.3s ease;
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .back-to-top:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 149, 124, 0.4);
+      }
+
+      .back-to-top:hover .progress-circle-fill {
+        stroke: rgba(255, 255, 255, 0.8);
+      }
+
+      /* Responsive design for advanced version */
+      @media (max-width: 768px) {
+        .back-to-top {
+          bottom: 20px;
+          right: 20px;
+          width: 45px;
+          height: 45px;
+          font-size: 1.1rem;
+        }
+
+        .back-to-top .progress-circle {
+          width: 45px;
+          height: 45px;
+        }
+        .back-to-top .progress-circle-fill {
+          fill: none;
+          stroke: white;
+          stroke-width: 4;
+          stroke-dasharray: 138.16; /* 2 * π * 22 */
+          stroke-dashoffset: 138.16;
+          transition: stroke-dashoffset 0.3s ease;
+        }
+      }
+    </style>
+  </head>
+  <body data-theme="light">
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <img
+              src="https://www.brianknows.org/brian_logo.png"
+              alt="CAIRLab Logo"
+              class="logo-img"
+            />
+            <span class="logo-text">CAIRLab</span>
+          </div>
+
+          <ul class="nav-links ms-auto" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Themes.html">Themes</a></li>
+            <li><a href="Projects.html">Projects</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="Scholarships.html">Apply For Scholarship</a></li>
+            <li>
+              <button
+                class="btn-involved"
+                onclick="window.location.href='Contact.html'"
+              >
+                Get Involved
+              </button>
+            </li>
+          </ul>
+          <div class="nav-controls">
+            <button
+              class="mobile-nav-toggle"
+              id="mobileNavToggle"
+              aria-label="Toggle Navigation"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+           
+            <label class="cosmic-toggle">
+              <input class="toggle" type="checkbox" />
+              <div class="slider">
+                <div class="cosmos"></div>
+                <div class="energy-line"></div>
+                <div class="energy-line"></div>
+                <div class="energy-line"></div>
+                <div class="toggle-orb">
+                  <div class="inner-orb"></div>
+                  <div class="ring"></div>
+                </div>
+                <div class="particles">
+                  <div style="--angle: 30deg" class="particle"></div>
+                  <div style="--angle: 60deg" class="particle"></div>
+                  <div style="--angle: 90deg" class="particle"></div>
+                  <div style="--angle: 120deg" class="particle"></div>
+                  <div style="--angle: 150deg" class="particle"></div>
+                  <div style="--angle: 180deg" class="particle"></div>
+                </div>
+              </div>
+            </label>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+      <div class="hero-bg-elements">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="network-grid"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge" data-aos="fade-up" data-aos-delay="100">
+            ABOUT CAIRLab
+          </div>
+          <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+            Pioneering the Future of AI & Cybersecurity
+          </h1>
+          <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
+            At CAIRLab, we're at the forefront of cybersecurity and artificial
+            intelligence research, developing innovative solutions to protect
+            digital ecosystems and advance responsible AI adoption.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+            <div class="mv-card">
+              <div class="mv-icon">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <h2 class="mv-title">Our Mission</h2>
+              <p class="mv-text">
+                To advance the frontiers of artificial intelligence and
+                cybersecurity through cutting-edge research, innovation, and
+                collaboration. We develop robust AI systems that safeguard
+                digital infrastructure while promoting ethical and responsible
+                technology adoption.
+              </p>
+              <p class="mv-text">
+                Our interdisciplinary approach combines theoretical research
+                with practical applications, ensuring our work has real-world
+                impact in protecting critical systems and data.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+            <div class="mv-card">
+              <div class="mv-icon">
+                <i class="fas fa-eye"></i>
+              </div>
+              <h2 class="mv-title">Our Vision</h2>
+              <p class="mv-text">
+                We envision a future where AI and cybersecurity work in harmony
+                to create secure, trustworthy digital environments that empower
+                individuals, organizations, and societies to thrive in an
+                increasingly connected world.
+              </p>
+              <p class="mv-text">
+                Through our research, we aim to establish new paradigms in
+                secure AI development, threat intelligence, and
+                privacy-preserving technologies that set global standards for
+                excellence and ethical practice.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h5 class="mb-2" style="color: #e41779"># Our Journey</h5>
+          <h2 class="display-5 mb-4">Milestones & Achievements</h2>
+          <p class="lead">
+            From humble beginnings to becoming a leading research laboratory in
+            AI and cybersecurity
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+            <div class="timeline-content">
+              <div class="timeline-year">2015</div>
+              <h3 class="timeline-title">Foundation of CAIRLab</h3>
+              <p class="timeline-desc">
+                Established with a vision to bridge the gap between AI research
+                and cybersecurity applications. Started with a small team of 5
+                researchers and one research project.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+            <div class="timeline-content">
+              <div class="timeline-year">2017</div>
+              <h3 class="timeline-title">First Major Research Breakthrough</h3>
+              <p class="timeline-desc">
+                Developed novel adversarial defense mechanisms for neural
+                networks, published in top-tier conferences and attracting
+                industry partnerships.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+            <div class="timeline-content">
+              <div class="timeline-year">2019</div>
+              <h3 class="timeline-title">Expansion & New Labs</h3>
+              <p class="timeline-desc">
+                Expanded research facilities and established specialized labs
+                for SecureAI, SignTalk, and AI for Food Sustainability. Team
+                grew to 15 members.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 4 -->
+          <div class="timeline-item" data-aos="fade-left" data-aos-delay="400">
+            <div class="timeline-content">
+              <div class="timeline-year">2021</div>
+              <h3 class="timeline-title">Industry Recognition</h3>
+              <p class="timeline-desc">
+                Received multiple awards for innovation in AI security and
+                established partnerships with leading tech companies and
+                academic institutions worldwide.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 5 -->
+          <div class="timeline-item" data-aos="fade-right" data-aos-delay="500">
+            <div class="timeline-content">
+              <div class="timeline-year">2023</div>
+              <h3 class="timeline-title">Global Impact</h3>
+              <p class="timeline-desc">
+                Our research directly contributed to securing critical
+                infrastructure and developing international standards for
+                ethical AI deployment. Team expanded to 25+ experts across
+                multiple disciplines.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h5 class="mb-2" style="color: #e41779"># Our Principles</h5>
+          <h2 class="display-5 mb-4">Core Values That Guide Us</h2>
+          <p class="lead">The foundation of everything we do at CAIRLab</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Value 1 -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h3 class="value-title">Security First</h3>
+              <p class="value-desc">
+                We prioritize security in all our research and development,
+                ensuring that our AI systems are robust, resilient, and
+                trustworthy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Value 2 -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <h3 class="value-title">Innovation</h3>
+              <p class="value-desc">
+                We push boundaries and explore uncharted territories in AI and
+                cybersecurity, constantly seeking novel approaches and
+                solutions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Value 3 -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3 class="value-title">Collaboration</h3>
+              <p class="value-desc">
+                We believe in the power of teamwork and partnerships, working
+                together with academia, industry, and communities.
+              </p>
+            </div>
+          </div>
+
+          <!-- Value 4 -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-balance-scale"></i>
+              </div>
+              <h3 class="value-title">Ethics & Responsibility</h3>
+              <p class="value-desc">
+                We're committed to developing AI technologies that are ethical,
+                transparent, and beneficial to society as a whole.
+              </p>
+            </div>
+          </div>
+
+          <!-- Value 5 -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="500"
+          >
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <h3 class="value-title">Education & Mentorship</h3>
+              <p class="value-desc">
+                We're dedicated to nurturing the next generation of AI and
+                cybersecurity experts through training and mentorship programs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Value 6 -->
+          <div
+            class="col-lg-4 col-md-6"
+            data-aos="fade-up"
+            data-aos-delay="600"
+          >
+            <div class="value-card">
+              <div class="value-icon">
+                <i class="fas fa-globe"></i>
+              </div>
+              <h3 class="value-title">Global Impact</h3>
+              <p class="value-desc">
+                Our research aims to address global challenges and create
+                positive change through secure and responsible AI technologies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-bg"></div>
+      <div class="container">
+        <div class="cta-content" data-aos="fade-up">
+          <h2 class="cta-title">Join Us in Shaping the Future</h2>
+          <p class="cta-text">
+            Whether you're a researcher, student, industry partner, or simply
+            passionate about AI and cybersecurity, there are many ways to get
+            involved with CAIRLab.
+          </p>
+          <a href="contact.html" class="btn-cta">Get Involved Today</a>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+      <div class="container py-5">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-about">
+              <div class="d-flex align-items-center mb-3">
+                <img
+                  src="https://www.brianknows.org/brian_logo.png"
+                  alt="CAIRLab Logo"
+                  class="logo-img me-2"
+                />
+                <h4 class="text-white m-0">CAIRLab</h4>
+              </div>
+              <p class="mb-4">
+                Advancing AI for Cybersecurity Innovation through cutting-edge
+                research and development.
+              </p>
+              <div class="d-flex pt-2">
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-twitter"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square me-2"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+                <a href="#" class="btn btn-outline-light btn-square"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-links">
+              <h4 class="text-white mb-4">Quick Links</h4>
+              <div class="d-flex flex-column">
+                <a href="index.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Home</a
+                >
+                <a href="About.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>About</a
+                >
+                <a href="Themes.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Themes</a
+                >
+                <a href="Project.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Projects</a
+                >
+                <a href="Contact.html" class="text-white-50 mb-2"
+                  ><i class="fa fa-angle-right me-2"></i>Contact</a
+                >
+                <a href="Scholarships.html" class="text-white-50"
+                  ><i class="fa fa-angle-right me-2"></i>Apply For
+                  Scholarship</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="footer-newsletter">
+              <h4 class="text-white mb-4">Newsletter</h4>
+              <p class="text-white-50 mb-4">
+                Subscribe to our newsletter for the latest research updates and
+                news.
+              </p>
+              <div class="position-relative">
+                <input
+                  type="text"
+                  class="form-control border-0 w-100 py-3 ps-4 pe-5"
+                  placeholder="Your email"
+                />
+                <button
+                  type="button"
+                  class="btn btn-primary py-2 px-3 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Sign Up
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="copyright">
+          <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="mb-0">
+                &copy; <span id="currentYear"></span> CAIRLab. All Rights
+                Reserved.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 1000,
+        once: false,
+        mirror: false,
+      });
+
+      // Mobile navigation toggle
+      const mobileNavToggle = document.getElementById("mobileNavToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileNavToggle.addEventListener("click", () => {
+        mobileNavToggle.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      const navItems = document.querySelectorAll(".nav-links a");
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          mobileNavToggle.classList.remove("active");
+          navLinks.classList.remove("active");
+        });
+      });
+
+      // Theme toggle functionality
+      const themeToggle = document.querySelector(".cosmic-toggle .toggle");
+      const body = document.body;
+
+      // Check for saved theme preference or default to light
+      const currentTheme = localStorage.getItem("theme") || "light";
+      body.setAttribute("data-theme", currentTheme);
+
+      // Set initial checkbox state
+      if (currentTheme === "dark") {
+        themeToggle.checked = true;
+      }
+
+      themeToggle.addEventListener("change", () => {
+        const newTheme = themeToggle.checked ? "dark" : "light";
+        body.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+      });
+
+      // Set current year in footer
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+    </script>
+
+    <script>
+      // Set active navigation link based on current page
+      function setActiveNavLink() {
+        const currentPage =
+          window.location.pathname.split("/").pop() || "index.html";
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        navLinks.forEach((link) => {
+          const linkHref = link.getAttribute("href");
+          // Remove active class from all links
+          link.classList.remove("active");
+
+          // Check if this link matches current page
+          if (linkHref === currentPage) {
+            link.classList.add("active");
+          }
+
+          // Special case for index.html (home page)
+          if (
+            currentPage === "" ||
+            (currentPage === "index.html" && linkHref === "index.html")
+          ) {
+            link.classList.add("active");
+          }
+        });
+      }
+
+      
+    <script>
+      // Advanced Back to Top Button with Progress
+      function initBackToTop() {
+        const backToTopButton = document.getElementById("backToTop");
+        const progressFill = document.querySelector(".progress-circle-fill");
+        const circumference = 138.16; // 2 * π * 22
+
+        // Show/hide button and update progress
+        function toggleBackToTop() {
+          const scrollTop = window.pageYOffset;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const scrollProgress = (scrollTop / docHeight) * 100;
+
+          if (scrollTop > 300) {
+            backToTopButton.classList.add("visible");
+            // Update progress circle
+            const offset =
+              circumference - (scrollProgress / 100) * circumference;
+            progressFill.style.strokeDashoffset = offset;
+          } else {
+            backToTopButton.classList.remove("visible");
+            progressFill.style.strokeDashoffset = circumference;
+          }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+          backToTopButton.classList.add("bounce");
+
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+
+          setTimeout(() => {
+            backToTopButton.classList.remove("bounce");
+          }, 1000);
+        }
+
+        // Event listeners
+        window.addEventListener("scroll", toggleBackToTop);
+        backToTopButton.addEventListener("click", scrollToTop);
+
+        // Initial check
+        toggleBackToTop();
+      }
+
+      document.addEventListener("DOMContentLoaded", initBackToTop);
+    </script>
+
+      // Call when page loads
+      document.addEventListener("DOMContentLoaded", setActiveNavLink);
+    </script>
+
+    <!-- Advanced Back to Top Button with Progress -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+      <svg class="progress-circle" width="50" height="50">
+        <circle
+          class="progress-circle-background"
+          cx="25"
+          cy="25"
+          r="22"
+        ></circle>
+        <circle class="progress-circle-fill" cx="25" cy="25" r="22"></circle>
+      </svg>
+      <i class="fas fa-chevron-up"></i>
+    </button>
+  </body>
+</html>

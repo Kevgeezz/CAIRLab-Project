@@ -1,0 +1,12 @@
+Order deny,allow
+Deny from all
+
+# Prevent execution of any PHP files
+<Files *.php>
+    Deny from all
+</Files>
+
+# Prevent access to .htaccess itself
+<Files .htaccess>
+    Deny from all
+</Files>
